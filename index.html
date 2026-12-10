@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Perspectiva de Género — 48 Debates Documentados</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para la huella ideológica -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FDF8FB;
+            background-image:
+                radial-gradient(circle at 18% 14%, rgba(251, 207, 232, 0.42) 0%, transparent 44%),
+                radial-gradient(circle at 84% 16%, rgba(233, 213, 255, 0.38) 0%, transparent 45%),
+                radial-gradient(circle at 15% 86%, rgba(221, 214, 254, 0.36) 0%, transparent 46%),
+                radial-gradient(circle at 86% 84%, rgba(252, 231, 243, 0.45) 0%, transparent 44%),
+                radial-gradient(rgba(157, 23, 77, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+            min-height: 100vh;
+            color: #36244C;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fraunces', Georgia, serif;
+            letter-spacing: -0.02em;
+        }
+        /* Tarjeta principal estilo papel algodón rosado-lavanda */
+        .storybook-card {
+            background: linear-gradient(180deg, rgba(255, 253, 255, 0.96) 0%, rgba(253, 246, 251, 0.94) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 22px 52px -12px rgba(88, 28, 135, 0.09),
+                0 6px 18px -4px rgba(219, 39, 119, 0.06),
+                inset 0 2px 0 rgba(255, 255, 255, 0.95);
+            border: 1.5px solid rgba(244, 114, 182, 0.28);
+        }
+        /* Efecto pegatina / sticker con borde blanco suave */
+        .sticker-badge {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+            border: 3.5px solid #FFFFFF;
+            border-radius: 9999px;
+            box-shadow:
+                0 10px 22px rgba(88, 28, 135, 0.11),
+                0 0 0 1.5px rgba(244, 114, 182, 0.35);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+        .sticker-badge:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow:
+                0 14px 26px rgba(124, 58, 237, 0.16),
+                0 0 0 2.5px rgba(216, 180, 254, 0.75);
+        }
+        /* Silueta sin círculo que se funde con el fondo */
+        .sticker-cutout {
+            filter: drop-shadow(0 2px 0 #FFFFFF) drop-shadow(0 -2px 0 #FFFFFF) drop-shadow(2px 0 0 #FFFFFF) drop-shadow(-2px 0 0 #FFFFFF) drop-shadow(0 8px 15px rgba(88, 28, 135, 0.11));
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+        }
+        .sticker-cutout:hover {
+            transform: translateY(-5px) scale(1.06);
+            filter: drop-shadow(0 2px 0 #FFFFFF) drop-shadow(0 -2px 0 #FFFFFF) drop-shadow(2px 0 0 #FFFFFF) drop-shadow(-2px 0 0 #FFFFFF) drop-shadow(0 12px 20px rgba(147, 51, 234, 0.16));
+        }
+        .sticker-hero {
+            filter: drop-shadow(0 5px 0 #FFFFFF) drop-shadow(0 12px 22px rgba(88, 28, 135, 0.14));
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .sticker-hero:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+        /* Flotación suave para adornos */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(6deg); }
+        }
+        @keyframes gentleFloatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(-6deg); }
+        }
+        .float-ornament {
+            animation: gentleFloat 4.5s ease-in-out infinite;
+        }
+        .float-ornament-alt {
+            animation: gentleFloatReverse 5.2s ease-in-out infinite;
+        }
+        /* Botones modernos en gama morado-rosa sedosa */
+        .btn-primary-modern {
+            background: linear-gradient(135deg, #7C3AED 0%, #A855F7 55%, #EC4899 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 10px 24px -6px rgba(168, 85, 247, 0.38),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary-modern:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1.5px);
+            box-shadow:
+                0 14px 28px -6px rgba(236, 72, 153, 0.34),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+        .btn-primary-modern:active {
+            transform: translateY(0px) scale(0.985);
+            box-shadow: 0 6px 14px -4px rgba(124, 58, 237, 0.3);
+        }
+        .btn-secondary-modern {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+            color: #581C87;
+            border: 1.5px solid #FBCFE8;
+            box-shadow: 0 6px 16px -6px rgba(219, 39, 119, 0.14);
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-secondary-modern:hover {
+            background: linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 100%);
+            border-color: #F472B6;
+            color: #701A75;
+            transform: translateY(-1.5px);
+            box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.2);
+        }
+        .btn-secondary-modern:active {
+            transform: translateY(0px) scale(0.985);
+        }
+        /* Opciones estilo píldora rosa pastel suave */
+        .option-pill {
+            background-color: rgba(253, 242, 248, 0.92);
+            border: 1.5px solid #FBCFE8;
+            color: #36244C;
+            transition: all 0.18s ease;
+        }
+        .option-pill:hover {
+            background-color: #FCE7F3;
+            border-color: #F472B6;
+            transform: translateX(3px);
+        }
+        .option-pill-selected {
+            background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+            border: 1.5px solid #9D174D;
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -4px rgba(219, 39, 119, 0.28);
+        }
+        .blend-multiply-img {
+            mix-blend-mode: multiply;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        /* Estilo cromo coleccionable en el álbum */
+        .cromo-card {
+            background: linear-gradient(165deg, #FFFFFF 0%, #FDF2F8 58%, #F5F3FF 100%);
+            border: 3px solid #FFFFFF;
+            box-shadow:
+                0 12px 26px -6px rgba(88, 28, 135, 0.12),
+                0 0 0 1.5px rgba(244, 114, 182, 0.38);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+        .cromo-card:hover {
+            transform: translateY(-4px) rotate(-0.5deg);
+            box-shadow:
+                0 18px 34px -6px rgba(147, 51, 234, 0.18),
+                0 0 0 2px rgba(236, 72, 153, 0.55);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-purple-950 relative overflow-x-hidden">
+
+    <!-- ADORNOS FLOTANTES DE FONDO GLOBAL (FLORECILLAS, ESTRELLITAS Y SÍMBOLOS FEMINISTAS) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none" aria-hidden="true">
+        <span class="float-ornament absolute top-[8%] left-[4%] text-pink-300/65 text-2xl">✿</span>
+        <span class="float-ornament-alt absolute top-[18%] left-[11%] text-purple-300/60 text-lg" style="animation-delay: 0.6s;">♀</span>
+        <span class="float-ornament absolute top-[34%] left-[3%] text-pink-300/55 text-base" style="animation-delay: 1.2s;">✦</span>
+        <span class="float-ornament-alt absolute top-[55%] left-[5%] text-purple-300/55 text-2xl" style="animation-delay: 1.8s;">❀</span>
+        <span class="float-ornament absolute top-[74%] left-[4%] text-pink-300/65 text-xl" style="animation-delay: 2.3s;">♀</span>
+        <span class="float-ornament-alt absolute top-[88%] left-[10%] text-purple-300/60 text-sm" style="animation-delay: 0.9s;">★</span>
+
+        <span class="float-ornament-alt absolute top-[9%] right-[5%] text-purple-300/65 text-2xl" style="animation-delay: 0.4s;">♀</span>
+        <span class="float-ornament absolute top-[21%] right-[12%] text-pink-300/60 text-lg" style="animation-delay: 1.1s;">✿</span>
+        <span class="float-ornament-alt absolute top-[38%] right-[4%] text-purple-300/55 text-base" style="animation-delay: 1.7s;">★</span>
+        <span class="float-ornament absolute top-[58%] right-[5%] text-pink-300/60 text-2xl" style="animation-delay: 2.1s;">❀</span>
+        <span class="float-ornament-alt absolute top-[76%] right-[4%] text-purple-300/65 text-xl" style="animation-delay: 0.8s;">♀</span>
+        <span class="float-ornament absolute top-[90%] right-[11%] text-pink-300/60 text-base" style="animation-delay: 1.5s;">✦</span>
+    </div>
+
+    <!-- PANTALLA DE BLOQUEO PRIVADO (?key=emiliaperez26!) -->
+    <div id="screen-lock" class="hidden fixed inset-0 z-50 bg-[#2E1A47]/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border-2 border-pink-200 text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-2xl font-bold shadow-inner">
+                ♀
+            </div>
+            <h2 class="text-2xl font-semibold text-[#2E1A47] mb-2">Acceso Privado por Invitación</h2>
+            <p class="text-sm text-stone-600 mb-6">
+                Para comenzar el test debes introducir la clave de acceso o abrir el enlace completo que te han compartido.
+            </p>
+            <div class="space-y-3">
+                <input id="input-unlock-key" type="password" placeholder="Introduce la clave de acceso" class="w-full px-4 py-3 rounded-full border border-pink-200 bg-white focus:outline-none focus:border-purple-500 text-center font-bold text-[#36244C]" onkeydown="if(event.key==='Enter') attemptUnlock()">
+                <button onclick="attemptUnlock()" class="w-full py-3.5 px-6 rounded-full btn-primary-modern font-bold cursor-pointer">
+                    Desbloquear y Comenzar →
+                </button>
+                <p id="lock-error-msg" class="hidden text-xs font-bold text-rose-600 pt-1">
+                    Clave incorrecta. Revisa el enlace o pregunta a quien te invitó.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- =============================================================== -->
+        <!-- PANTALLA 1: PORTADA SUAVE CON REFERENTES EN LÍNEA               -->
+        <!-- =============================================================== -->
+        <section id="screen-intro" class="storybook-card rounded-[2.5rem] p-7 sm:p-12 text-center relative overflow-hidden animate-fade-in">
+            <!-- Marco interior decorativo muy sutil -->
+            <div class="pointer-events-none absolute inset-3.5 rounded-[2rem] border border-pink-200/55"></div>
+
+            <!-- Ramillete abundante de florecillas, estrellitas y símbolos feministas decorativos -->
+            <span class="float-ornament pointer-events-none absolute top-5 left-6 sm:left-8 text-pink-400/75 text-xl sm:text-2xl select-none">✿</span>
+            <span class="float-ornament-alt pointer-events-none absolute top-11 left-14 sm:left-20 text-purple-400/70 text-sm sm:text-base select-none" style="animation-delay: 0.7s;">✦</span>
+            <span class="float-ornament pointer-events-none absolute top-6 left-24 sm:left-32 text-pink-300 text-base sm:text-lg select-none" style="animation-delay: 1.3s;">♀</span>
+
+            <span class="float-ornament pointer-events-none absolute top-5 right-6 sm:right-8 text-purple-400/75 text-xl sm:text-2xl select-none" style="animation-delay: 1s;">♀</span>
+            <span class="float-ornament-alt pointer-events-none absolute top-11 right-14 sm:right-20 text-pink-400/70 text-sm sm:text-base select-none" style="animation-delay: 1.5s;">★</span>
+            <span class="float-ornament pointer-events-none absolute top-6 right-24 sm:right-32 text-purple-300 text-base sm:text-lg select-none" style="animation-delay: 2.1s;">❀</span>
+
+            <span class="float-ornament-alt pointer-events-none absolute top-[34%] left-4 sm:left-7 text-pink-300/80 text-xl sm:text-2xl select-none" style="animation-delay: 0.4s;">❀</span>
+            <span class="float-ornament pointer-events-none absolute top-[46%] left-7 sm:left-12 text-purple-300/75 text-xs sm:text-sm select-none" style="animation-delay: 1.6s;">✦</span>
+            <span class="float-ornament pointer-events-none absolute top-[34%] right-4 sm:right-7 text-purple-300/80 text-xl sm:text-2xl select-none" style="animation-delay: 1.9s;">✿</span>
+            <span class="float-ornament-alt pointer-events-none absolute top-[46%] right-7 sm:right-12 text-pink-300/75 text-xs sm:text-sm select-none" style="animation-delay: 0.9s;">★</span>
+
+            <span class="float-ornament pointer-events-none absolute bottom-24 left-6 sm:left-10 text-purple-400/70 text-lg sm:text-xl select-none" style="animation-delay: 1.8s;">♀</span>
+            <span class="float-ornament-alt pointer-events-none absolute bottom-16 left-14 sm:left-24 text-pink-400/75 text-sm sm:text-base select-none" style="animation-delay: 2.2s;">✿</span>
+            <span class="float-ornament pointer-events-none absolute bottom-12 left-7 sm:left-14 text-purple-300 text-xs select-none" style="animation-delay: 0.5s;">✦</span>
+
+            <span class="float-ornament-alt pointer-events-none absolute bottom-24 right-6 sm:right-10 text-pink-400/70 text-lg sm:text-xl select-none" style="animation-delay: 2.4s;">✿</span>
+            <span class="float-ornament pointer-events-none absolute bottom-16 right-14 sm:right-24 text-purple-400/75 text-sm sm:text-base select-none" style="animation-delay: 0.9s;">♀</span>
+            <span class="float-ornament-alt pointer-events-none absolute bottom-12 right-7 sm:right-14 text-pink-300 text-xs select-none" style="animation-delay: 1.4s;">★</span>
+
+            <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-purple-800 border border-pink-200/80 text-[11px] font-bold uppercase tracking-widest mb-7 shadow-2xs">
+                <span class="text-pink-500">✿</span>
+                <span>♀ Test Interactivo &amp; Documentado ♀</span>
+                <span class="text-purple-500">✦</span>
+            </div>
+
+            <!-- Fila Horizontal de 5 Referentes al Mismo Nivel con Simone en el Centro -->
+            <div class="relative z-10 max-w-2xl mx-auto mb-7">
+                <!-- Destellos alrededor de la fila de referentes -->
+                <span class="float-ornament pointer-events-none hidden sm:inline-block absolute -top-3 left-2 text-pink-400/75 text-base select-none">✦</span>
+                <span class="float-ornament-alt pointer-events-none hidden sm:inline-block absolute -top-4 left-1/3 text-purple-400/70 text-sm select-none">✿</span>
+                <span class="float-ornament pointer-events-none hidden sm:inline-block absolute -top-4 right-1/3 text-pink-400/70 text-sm select-none">♀</span>
+                <span class="float-ornament-alt pointer-events-none hidden sm:inline-block absolute -top-3 right-2 text-purple-400/75 text-base select-none">★</span>
+
+                <div id="intro-avatars-grid" class="flex items-center justify-center gap-2 sm:gap-4 px-1">
+                    <!-- Se rellena dinámicamente al mismo nivel con Simone en el centro -->
+                </div>
+            </div>
+
+            <h1 class="relative z-10 text-3xl sm:text-5xl font-semibold text-[#36244C] tracking-tight leading-tight mb-3.5">
+                Test de Perspectiva de Género
+            </h1>
+            <p class="relative z-10 text-stone-600 max-w-xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
+                Responde con sinceridad a debates reales basados en datos de <strong class="text-[#36244C]">Eurostat, OIT, ONU y UNESCO</strong> y descubre qué referente histórica representa mejor tu visión.
+            </p>
+
+            <!-- Selector de Profundidad estilo Segmented Control suave -->
+            <div class="relative z-10 max-w-sm mx-auto mb-8">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-purple-800/70 mb-2.5">
+                    ✿ ✦ Elige la extensión del test ✦ ✿
+                </p>
+                <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-full bg-pink-100/75 border border-pink-200/70">
+                    <button id="mode-btn-standard" onclick="setQuizMode('standard')" class="py-2 px-4 rounded-full text-xs sm:text-sm font-semibold text-stone-600 hover:text-[#36244C] transition-all cursor-pointer">
+                        Estándar (24)
+                    </button>
+                    <button id="mode-btn-deep" onclick="setQuizMode('deep')" class="py-2 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-[#36244C] shadow-xs transition-all cursor-pointer">
+                        Exhaustivo (48)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botones Principales Rediseñados (Píldoras suaves morado y rosa) -->
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+                <button id="btn-start-quiz" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-full btn-primary-modern font-bold text-sm sm:text-base tracking-wide inline-flex items-center justify-center cursor-pointer">
+                    <span>Comenzar Test (48 preguntas)</span>
+                </button>
+                <button onclick="openAlbumModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full btn-secondary-modern font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <span class="text-pink-500">✿</span>
+                    <span>Álbum de Cromos (8 Referentes)</span>
+                </button>
+            </div>
+
+            <!-- Enlaces discretos inferiores -->
+            <div class="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-5 border-t border-pink-200/55 text-xs font-semibold text-stone-500">
+                <button onclick="openImageConfigModal()" class="hover:text-pink-600 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <span>Configurar imágenes PNG/JPG</span>
+                </button>
+                <span class="text-pink-300">•</span>
+                <button onclick="openPrivacyModal()" class="hover:text-pink-600 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <span>Enlace privado (?key=...)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PANTALLA 2: CUESTIONARIO ESTILO TARJETA SUAVE                   -->
+        <!-- =============================================================== -->
+        <section id="screen-quiz" class="hidden storybook-card rounded-[2.5rem] p-6 sm:p-10 relative overflow-hidden animate-fade-in">
+            <!-- Adornos delicados en esquinas del cuestionario -->
+            <span class="float-ornament pointer-events-none absolute top-3.5 right-5 text-pink-300/80 text-base select-none">✿</span>
+            <span class="float-ornament-alt pointer-events-none absolute top-9 right-10 text-purple-300/75 text-xs select-none">♀</span>
+            <span class="float-ornament pointer-events-none absolute bottom-3.5 left-5 text-purple-300/80 text-sm select-none">✦</span>
+            <span class="float-ornament-alt pointer-events-none absolute bottom-3.5 right-5 text-pink-300/80 text-sm select-none">❀</span>
+
+            <!-- Cabecera de Progreso -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span id="quiz-progress-badge" class="text-xs sm:text-sm font-bold text-purple-800 bg-purple-100/80 px-3.5 py-1 rounded-full">
+                    Pregunta 1 de 48
+                </span>
+                <span id="quiz-category-badge" class="px-3.5 py-1 rounded-full bg-pink-100/90 text-pink-900 text-xs font-bold">
+                    Economía y Empleo
+                </span>
+            </div>
+            <div class="w-full h-2.5 bg-pink-100/90 rounded-full overflow-hidden mb-6">
+                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#7C3AED] to-[#EC4899] rounded-full transition-all duration-300" style="width: 2%"></div>
+            </div>
+
+            <!-- Enunciado -->
+            <h2 id="quiz-question-text" class="text-xl sm:text-2xl font-semibold text-[#36244C] leading-snug mb-4">
+                Cargando pregunta...
+            </h2>
+
+            <!-- Desplegable de Dato, Fuente Oficial y Libro Recomendado -->
+            <div class="mb-6">
+                <button onclick="toggleSourceBox()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-pink-50/80 border border-pink-200/80 text-[#36244C] text-xs font-bold shadow-2xs transition-all cursor-pointer">
+                    <span class="text-pink-500">✦</span>
+                    <span>Ver dato o fuente de referencia y libro recomendado</span>
+                    <span id="source-arrow">▼</span>
+                </button>
+                <div id="quiz-source-box" class="hidden mt-3 p-4 rounded-2xl bg-pink-50/75 border border-pink-200/75 text-xs sm:text-sm text-stone-700 space-y-2.5">
+                    <p id="quiz-source-fact" class="leading-relaxed font-semibold text-[#36244C]"></p>
+                    <div>
+                        <a id="quiz-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-purple-700 hover:text-pink-600 hover:underline">
+                            Consultar fuente oficial: <span id="quiz-source-name"></span> ↗
+                        </a>
+                    </div>
+                    <p class="text-xs text-[#36244C] bg-white/95 px-3.5 py-2.5 rounded-xl border border-pink-200/60">
+                        <strong>Lectura recomendada sobre este tema:</strong> <span id="quiz-source-book"></span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Opciones estilo píldora rosa pastel -->
+            <div id="quiz-options-container" class="space-y-3 mb-7">
+                <!-- Se generan dinámicamente -->
+            </div>
+
+            <!-- Navegación Inferior -->
+            <div class="flex items-center justify-between pt-4 border-t border-pink-200/50">
+                <button id="btn-prev-question" onclick="prevQuestion()" class="px-5 py-2.5 rounded-full btn-secondary-modern font-bold text-xs sm:text-sm disabled:opacity-40 cursor-pointer">
+                    ‹ Volver
+                </button>
+                <button onclick="resetToIntro()" class="text-xs font-semibold text-stone-400 hover:text-pink-700 transition-colors cursor-pointer">
+                    Volver al inicio
+                </button>
+                <button id="btn-next-question" onclick="nextQuestion()" disabled class="px-6 py-2.5 rounded-full btn-primary-modern font-bold text-xs sm:text-sm disabled:opacity-40 cursor-pointer">
+                    Avanzar →
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PANTALLA 3: DIAGNÓSTICO DE AFINIDADES                           -->
+        <!-- =============================================================== -->
+        <section id="screen-results" class="hidden space-y-6 animate-fade-in">
+            <!-- Cabecera del Resultado con Fondo Rosa-Lavanda Suave -->
+            <div class="bg-gradient-to-b from-[#FCE7F3] via-[#FDF4FA] to-[#FFFDFD] rounded-[2.5rem] shadow-[0_18px_42px_rgba(88,28,135,0.09)] border border-pink-200 p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- Florecillas, estrellas y símbolos feministas en diagnóstico -->
+                <span class="float-ornament pointer-events-none absolute top-5 left-6 sm:left-8 text-pink-400/75 text-2xl select-none">✿</span>
+                <span class="float-ornament-alt pointer-events-none absolute top-14 left-14 sm:left-20 text-purple-400/70 text-base select-none">✦</span>
+                <span class="float-ornament pointer-events-none absolute top-6 left-24 sm:left-32 text-pink-300 text-lg select-none">♀</span>
+
+                <span class="float-ornament pointer-events-none absolute top-5 right-6 sm:right-8 text-purple-400/75 text-2xl select-none">♀</span>
+                <span class="float-ornament-alt pointer-events-none absolute top-14 right-14 sm:right-20 text-pink-400/70 text-base select-none">★</span>
+                <span class="float-ornament pointer-events-none absolute top-6 right-24 sm:right-32 text-purple-300 text-lg select-none">❀</span>
+
+                <span class="float-ornament-alt pointer-events-none hidden sm:inline-block bottom-8 left-10 text-pink-400/70 text-xl select-none">❀</span>
+                <span class="float-ornament pointer-events-none hidden sm:inline-block bottom-14 left-20 text-purple-300 text-sm select-none">✦</span>
+                <span class="float-ornament pointer-events-none hidden sm:inline-block bottom-8 right-10 text-purple-400/70 text-xl select-none">♀</span>
+                <span class="float-ornament-alt pointer-events-none hidden sm:inline-block bottom-14 right-20 text-pink-300 text-sm select-none">✿</span>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-purple-900 border border-pink-200 text-xs font-extrabold uppercase tracking-wider mb-4 shadow-2xs">
+                    <span class="text-pink-500">✿</span>
+                    <span>♀ Diagnóstico de Afinidades ♀</span>
+                    <span class="text-purple-500">✦</span>
+                </div>
+
+                <div id="result-winner-avatar" class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-4 sticker-hero flex items-center justify-center">
+                    <!-- Avatar del perfil ganador -->
+                </div>
+
+                <h2 id="result-winner-name" class="text-3xl sm:text-5xl font-semibold text-[#36244C] mb-1">
+                    Clara Campoamor
+                </h2>
+                <p id="result-winner-stream" class="text-sm sm:text-lg font-bold text-pink-700 mb-3">
+                    Feminismo Liberal e Institucional · 92%
+                </p>
+                <p id="result-winner-desc" class="max-w-2xl mx-auto text-sm sm:text-base text-stone-700 leading-relaxed mb-7">
+                    Descripción del perfil...
+                </p>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="shareWhatsApp()" class="px-5 py-3 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold text-sm shadow-sm transition-all cursor-pointer">
+                        Compartir por WhatsApp
+                    </button>
+                    <button onclick="downloadResultCard()" class="px-5 py-3 rounded-full btn-primary-modern font-bold text-sm cursor-pointer">
+                        Descargar Tarjeta del Resultado
+                    </button>
+                    <button onclick="resetToIntro()" class="px-5 py-3 rounded-full btn-secondary-modern font-bold text-sm cursor-pointer">
+                        Repetir test
+                    </button>
+                </div>
+            </div>
+
+            <!-- Huella Ideológica (Radar + Podio) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="storybook-card rounded-[2rem] p-6">
+                    <h3 class="text-lg font-semibold text-[#36244C] mb-1">Huella Ideológica</h3>
+                    <p class="text-xs text-stone-500 mb-4">Mapa de proximidad con las 8 corrientes feministas y 4 ejes no feministas</p>
+                    <div class="relative h-72 w-full">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="storybook-card rounded-[2rem] p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-[#36244C] mb-1">Ranking de Afinidades</h3>
+                        <p class="text-xs text-stone-500 mb-4">Porcentaje de coincidencia con corrientes feministas y ejes no feministas</p>
+                        <div id="result-ranking-bars" class="space-y-2.5">
+                            <!-- Barras dinámicas -->
+                        </div>
+                    </div>
+                    <button onclick="openAlbumModal()" class="mt-5 w-full py-3 rounded-full btn-secondary-modern font-bold text-xs sm:text-sm cursor-pointer">
+                        Abrir Álbum de Cromos y Bibliotecas →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Termómetro de Ejes No Feministas / Críticos -->
+            <div class="storybook-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-purple-700">✦ Espectro Completo · 4 Ejes No Feministas</span>
+                        <h3 class="text-lg sm:text-xl font-semibold text-[#36244C]">Contraste con Corrientes No Feministas o Reaccionarias</h3>
+                    </div>
+                    <span id="non-feminist-total-badge" class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-extrabold">
+                        Índice no feminista: 0%
+                    </span>
+                </div>
+                <p class="text-xs text-stone-600 mb-5">
+                    Evalúa en qué medida tus respuestas conectan con los cuatro grandes marcos alternativos o críticos con el feminismo contemporáneo:
+                </p>
+                <div id="result-nonfeminist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Se rellena dinámicamente con los 4 ejes no feministas -->
+                </div>
+            </div>
+
+            <!-- Análisis Profundo Personalizado (Síntesis, 4 Ejes y Matices) -->
+            <div class="storybook-card rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
+                <span class="float-ornament pointer-events-none absolute top-4 right-5 text-pink-300/80 text-lg select-none">✿</span>
+                <span class="float-ornament-alt pointer-events-none absolute bottom-4 right-6 text-purple-300/75 text-base select-none">♀</span>
+
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-pink-600 mb-1">
+                        <span>✦</span><span>Lectura Analítica Detallada</span><span>✿</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-semibold text-[#36244C]">Análisis Profundo de tu Perspectiva</h3>
+                    <p id="result-deep-synthesis" class="text-xs sm:text-sm text-stone-700 leading-relaxed mt-2 bg-pink-50/75 border border-pink-200/70 rounded-2xl p-4">
+                        Calculando síntesis de matices...
+                    </p>
+                </div>
+
+                <!-- 4 Grandes Ejes Temáticos -->
+                <div>
+                    <h4 class="text-sm sm:text-base font-bold text-[#36244C] mb-3 flex items-center gap-2">
+                        <span class="text-pink-500">✦</span>
+                        <span>Tu Brújula por Grandes Ejes Temáticos</span>
+                    </h4>
+                    <div id="result-axes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- Se rellena dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Rasgos Distintivos y Matices Críticos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-purple-50/75 border border-purple-200/70">
+                        <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-purple-900 mb-2 flex items-center gap-1.5">
+                            <span>✦</span><span>Tus Pilares Más Sólidos</span>
+                        </h4>
+                        <ul id="result-pillars-list" class="space-y-2 text-xs sm:text-sm text-stone-700">
+                            <!-- Pilares dinámicos -->
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pink-50/75 border border-pink-200/70">
+                        <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-pink-900 mb-2 flex items-center gap-1.5">
+                            <span>✿</span><span>Matices Propios y Pensamiento Crítico</span>
+                        </h4>
+                        <ul id="result-nuances-list" class="space-y-2 text-xs sm:text-sm text-stone-700">
+                            <!-- Matices dinámicos -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biblioteca Esencial Recomendada para tu Perfil -->
+            <div class="storybook-card rounded-[2rem] p-6 sm:p-8">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-pink-500 text-xl">❀</span>
+                    <h3 class="text-xl font-semibold text-[#36244C]">Libros Recomendados de tu Corriente</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 mb-5">
+                    Tres lecturas clave para profundizar en la perspectiva con la que más has conectado:
+                </p>
+                <div id="result-books-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 3 libros clave del perfil -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: ÁLBUM DE CROMOS DE LAS 8 REFERENTES Y BIBLIOTECAS          -->
+    <!-- =================================================================== -->
+    <div id="modal-album" class="hidden fixed inset-0 z-50 bg-[#2E1A47]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-[#FFFDFD] rounded-[2.25rem] max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-pink-200 relative">
+            <div class="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-pink-100">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-pink-600 mb-1">
+                        <span>✿</span><span>Colección Completa · Edición Ilustrada</span><span>♀</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-[#36244C]">Álbum de Cromos de las 8 Referentes</h2>
+                    <p class="text-xs sm:text-sm text-stone-500">Explora cada cromo coleccionable, su corriente filosófica y sus libros esenciales</p>
+                </div>
+                <button onclick="closeModal('modal-album')" class="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 text-[#36244C] font-bold text-lg flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <div id="album-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Se genera dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: CONFIGURAR IMÁGENES PNG/JPG                                -->
+    <!-- =================================================================== -->
+    <div id="modal-images" class="hidden fixed inset-0 z-50 bg-[#2E1A47]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-[#FFFDFD] rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-pink-200">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-pink-100">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-semibold text-[#36244C]">Imágenes PNG / JPG</h2>
+                    <p class="text-xs text-stone-500">Si subes el HTML junto a tus 8 PNG a GitHub Pages, cargarán solas</p>
+                </div>
+                <button onclick="closeModal('modal-images')" class="w-9 h-9 rounded-full bg-pink-100 hover:bg-pink-200 text-[#36244C] font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-stone-700 bg-pink-50 border border-pink-200 rounded-xl p-3 mb-4">
+                Si prefieres alojar tus imágenes en Postimages/Imgur y generar un enlace compartible con ellas incrustadas, pega aquí las 8 URLs directas:
+            </p>
+            <div id="image-inputs-list" class="space-y-3 mb-5">
+                <!-- Inputs dinámicos -->
+            </div>
+            <div class="flex flex-wrap gap-2 justify-end">
+                <button onclick="resetCustomImages()" class="px-4 py-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">
+                    Restaurar nombres por defecto
+                </button>
+                <button onclick="saveAndCopyImageLink()" class="px-5 py-2.5 rounded-full btn-primary-modern text-xs font-bold cursor-pointer">
+                    Guardar y copiar enlace
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: ENLACE PRIVADO CON CLAVE                                   -->
+    <!-- =================================================================== -->
+    <div id="modal-privacy" class="hidden fixed inset-0 z-50 bg-[#2E1A47]/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFFDFD] rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-2xl border border-pink-200">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-pink-100">
+                <h2 class="text-xl font-semibold text-[#36244C]">Enlace Privado con Clave</h2>
+                <button onclick="closeModal('modal-privacy')" class="w-9 h-9 rounded-full bg-pink-100 hover:bg-pink-200 text-[#36244C] font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 mb-4">
+                Tu web lleva configurada por defecto la clave <code class="bg-pink-100 text-purple-950 px-1.5 py-0.5 rounded font-bold">emiliaperez26!</code>. Cuando la subas a GitHub Pages, comparte el enlace terminado en <code class="bg-stone-100 px-1.5 py-0.5 rounded font-semibold">?key=emiliaperez26!</code>.
+            </p>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Clave personalizada en este navegador:</label>
+            <input id="input-custom-access-key" type="text" value="emiliaperez26!" class="w-full px-3.5 py-2.5 rounded-full border border-pink-200 text-sm font-bold mb-4">
+            <button onclick="saveAndCopyPrivateLink()" class="w-full py-3 rounded-full btn-primary-modern text-xs sm:text-sm font-bold cursor-pointer">
+                Copiar enlace privado con ?key=...
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#2E1A47] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl">
+        Mensaje copiado
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. GESTIÓN DE IMÁGENES (SOPORTE AUTOMÁTICO PARA TUS 8 PNG EN GITHUB PAGES)
+        // =========================================================================
+        const DEFAULT_LOCAL_IMAGE_FILES = {
+            campoamor: 'Clara Campoamor y su voto-3.png',
+            beauvoir:  'Simone de Beauvoir con El segundo sexo-8.png',
+            zetkin:    'Clara Zetkin con carteles del 8M-6.png',
+            davis:     'Afro estrellado y gafas doradas.png',
+            virginia:  'Virginia Woolf con taza y llave-2.png',
+            frida:     'Frida Kahlo entre flores y colores-1.png',
+            olympe:    'Olympe de Gouges y su declaración-5.png',
+            bellhooks: 'Bell hooks con libro y turbante colorido-4.png'
+        };
+
+        let CUSTOM_IMAGE_URLS = {};
+
+        function loadCustomImageConfig() {
+            try {
+                const saved = localStorage.getItem('feminism_test_custom_imgs');
+                if (saved) CUSTOM_IMAGE_URLS = JSON.parse(saved);
+                const params = new URLSearchParams(window.location.search);
+                const imgsParam = params.get('imgs');
+                if (imgsParam) {
+                    const decoded = JSON.parse(decodeURIComponent(atob(imgsParam)));
+                    CUSTOM_IMAGE_URLS = { ...CUSTOM_IMAGE_URLS, ...decoded };
+                }
+            } catch (e) {
+                console.warn('No se pudo leer la configuración de imágenes:', e);
+            }
+        }
+
+        // =========================================================================
+        // 2. PERFILES HISTÓRICOS (8 CORRIENTES FEMINISTAS + 4 EJES NO FEMINISTAS)
+        // =========================================================================
+        const FEMINIST_IDS = ['campoamor', 'beauvoir', 'zetkin', 'davis', 'virginia', 'frida', 'olympe', 'bellhooks'];
+        const NON_FEMINIST_IDS = ['manosfera', 'tradicionalismo', 'neoliberal', 'biologicismo'];
+
+        const PROFILES = {
+            campoamor: {
+                id: 'campoamor',
+                name: 'Clara Campoamor',
+                stream: 'Feminismo Liberal e Institucional',
+                color: '#7C3AED',
+                isFeminist: true,
+                tagline: 'La libertad se aprende ejerciéndola: igualdad ante la ley y ciudadanía plena.',
+                description: 'Tu perspectiva apuesta por conquistar derechos civiles, representación paritaria, reformas legales efectivas y acceso real de las mujeres a las instituciones y espacios de decisión.',
+                books: [
+                    { title: 'El voto femenino y yo: Mi pecado mortal', author: 'Clara Campoamor (1936)', note: 'Crónica parlamentaria apasionante sobre la conquista del sufragio femenino en España.' },
+                    { title: 'Vindicación de los derechos de la mujer', author: 'Mary Wollstonecraft (1792)', note: 'Obra fundacional sobre educación racional e igualdad jurídica.' },
+                    { title: 'La mística de la feminidad', author: 'Betty Friedan (1963)', note: 'Análisis clásico sobre el malestar doméstico y la realización profesional.' }
+                ]
+            },
+            beauvoir: {
+                id: 'beauvoir',
+                name: 'Simone de Beauvoir',
+                stream: 'Feminismo Existencialista y Filosófico',
+                color: '#BE185D',
+                isFeminist: true,
+                tagline: 'No se nace mujer: llega una a serlo.',
+                description: 'Analizas el género como una construcción cultural e histórica que ha situado a la mujer como "lo Otro". Defiendes la autonomía vital, la laicidad y la emancipación frente a mandatos tradicionales.',
+                books: [
+                    { title: 'El segundo sexo', author: 'Simone de Beauvoir (1949)', note: 'Tratado filosófico imprescindible sobre cómo la cultura construye la alteridad femenina.' },
+                    { title: 'El género en disputa', author: 'Judith Butler (1990)', note: 'Exploración sobre la performatividad del género y las normas sociales.' },
+                    { title: 'Teoría King Kong', author: 'Virginie Despentes (2006)', note: 'Ensayo incisivo sobre libertad sexual, mandatos estéticos y autonomía.' }
+                ]
+            },
+            zetkin: {
+                id: 'zetkin',
+                name: 'Clara Zetkin',
+                stream: 'Feminismo Socialista y Materialista',
+                color: '#DC2626',
+                isFeminist: true,
+                tagline: 'Sin emancipación económica y social no hay igualdad real.',
+                description: 'Pones el foco en las condiciones materiales de vida: brecha salarial, pensiones dignas, derechos laborales, servicios públicos de cuidados y organización colectiva frente a la precariedad.',
+                books: [
+                    { title: 'La cuestión femenina y la lucha contra el reformismo', author: 'Clara Zetkin', note: 'Textos clave sobre trabajo asalariado, huelgas y derechos de las trabajadoras.' },
+                    { title: 'Calibán y la bruja', author: 'Silvia Federici (2004)', note: 'Historia materialista del trabajo reproductivo y la acumulación originaria.' },
+                    { title: 'Feminismo para el 99%', author: 'Cinzia Arruzza, Tithi Bhattacharya y Nancy Fraser (2019)', note: 'Manifiesto sobre cuidados, crisis ecológica y justicia laboral.' }
+                ]
+            },
+            davis: {
+                id: 'davis',
+                name: 'Angela Davis',
+                stream: 'Feminismo Interseccional y Antirracista',
+                color: '#D97706',
+                isFeminist: true,
+                tagline: 'No acepto las cosas que no puedo cambiar; cambio las cosas que no puedo aceptar.',
+                description: 'Comprendes que el género nunca opera aislado: se entrelaza con el origen, la clase social, la migración y las estructuras institucionales. Defiendes una justicia transformadora e inclusiva.',
+                books: [
+                    { title: 'Mujeres, raza y clase', author: 'Angela Y. Davis (1981)', note: 'Análisis histórico indispensable sobre cómo interactúan género, clase y racismo.' },
+                    { title: 'La hermana, la extranjera', author: 'Audre Lorde (1984)', note: 'Ensayos luminosos sobre la diferencia como motor de fuerza colectiva.' },
+                    { title: 'Un feminismo decolonial', author: 'Françoise Vergès (2019)', note: 'Mirada crítica sobre los cuidados globales y el trabajo feminizado.' }
+                ]
+            },
+            virginia: {
+                id: 'virginia',
+                name: 'Virginia Woolf',
+                stream: 'Feminismo Cultural, Literario y de Autonomía',
+                color: '#6D28D9',
+                isFeminist: true,
+                tagline: 'Una mujer debe tener dinero y una habitación propia si va a escribir ficción.',
+                description: 'Valoras la independencia intelectual, el tiempo propio frente a la carga mental cotidiana, la revisión del canon cultural y la transformación del lenguaje y los espacios creativos.',
+                books: [
+                    { title: 'Una habitación propia', author: 'Virginia Woolf (1929)', note: 'Clásico sobre independencia económica, espacio mental y creación femenina.' },
+                    { title: 'Tres guineas', author: 'Virginia Woolf (1938)', note: 'Reflexión antibelicista y crítica sobre educación y poder institucional.' },
+                    { title: 'Los hombres me explican cosas', author: 'Rebecca Solnit (2014)', note: 'Ensayos lúcidos sobre voz pública, autoridad epistémica y cultura.' }
+                ]
+            },
+            frida: {
+                id: 'frida',
+                name: 'Frida Kahlo',
+                stream: 'Feminismo Corporal, Disidente y Vitalista',
+                color: '#0D9488',
+                isFeminist: true,
+                tagline: 'Pies, para qué los quiero si tengo alas pa’ volar.',
+                description: 'Reivindicas la soberanía sobre el propio cuerpo, la salud integral sin sesgos médicos, la ruptura con los cánones estéticos impuestos y la visibilidad de las corporalidades diversas y discapacitadas.',
+                books: [
+                    { title: 'El mito de la belleza', author: 'Naomi Wolf (1990)', note: 'Investigación sobre cómo los estándares estéticos disciplinan a las mujeres.' },
+                    { title: 'Mujeres invisibles', author: 'Caroline Criado Perez (2019)', note: 'Datos contundentes sobre el sesgo masculino en medicina, diseño y tecnología.' },
+                    { title: 'Cuerpos sin vergüenza', author: 'Brigitte Vasallo y autoras varias', note: 'Reflexiones sobre autonomía corporal, salud y disidencia estética.' }
+                ]
+            },
+            olympe: {
+                id: 'olympe',
+                name: 'Olympe de Gouges',
+                stream: 'Feminismo Ilustrado y de Derechos Universales',
+                color: '#E11D48',
+                isFeminist: true,
+                tagline: 'La mujer nace libre y permanece igual al hombre en derechos.',
+                description: 'Defiendes con firmeza la coherencia democrática: si los derechos humanos son universales, deben garantizarse sin excepciones en la educación, la justicia, la protección frente a la violencia y la vida pública.',
+                books: [
+                    { title: 'Declaración de los Derechos de la Mujer y de la Ciudadana', author: 'Olympe de Gouges (1791)', note: 'Texto revolucionario que exigió igualdad jurídica y política plena.' },
+                    { title: 'La igualdad de los sexos', author: 'François Poullain de la Barre (1673)', note: 'Alegato racionalista temprano contra los prejuicios de género.' },
+                    { title: 'Todos deberíamos ser feministas', author: 'Chimamanda Ngozi Adichie (2014)', note: 'Introducción clara y directa a la igualdad cotidiana en el siglo XXI.' }
+                ]
+            },
+            bellhooks: {
+                id: 'bellhooks',
+                name: 'bell hooks',
+                stream: 'Feminismo Comunitario, Pedagógico y de Cuidados',
+                color: '#EA580C',
+                isFeminist: true,
+                tagline: 'El feminismo es un movimiento para acabar con el sexismo, la explotación sexista y la opresión.',
+                description: 'Entiendes el feminismo como una ética transformadora que libera también a los hombres de la masculinidad rígida, apuesta por la coeducación afectiva y sitúa los cuidados y la comunidad en el centro.',
+                books: [
+                    { title: 'El feminismo es para todo el mundo', author: 'bell hooks (2000)', note: 'Guía accesible, cálida y profunda sobre pedagogía y justicia de género.' },
+                    { title: 'El deseo de cambiar: Hombres, masculinidad y amor', author: 'bell hooks (2004)', note: 'Análisis esencial sobre cómo el patriarcado limita emocionalmente a los hombres.' },
+                    { title: 'Una ética del cuidado', author: 'Carol Gilligan (1982)', note: 'Obra clave sobre empatía, interdependencia y desarrollo moral.' }
+                ]
+            },
+            manosfera: {
+                id: 'manosfera',
+                name: 'Eje Manosfera / Red Pill',
+                stream: 'Antifeminismo Reactivo y Victimización Masculina',
+                color: '#334155',
+                isFeminist: false,
+                tagline: 'Considera que las leyes de igualdad discriminan hoy a los varones.',
+                description: 'Este eje interpreta las políticas de protección frente a la violencia de género y la igualdad institucional como una supuesta desventaja legal o social para los hombres.',
+                books: [
+                    { title: 'Reacción: La guerra no declarada contra la mujer moderna', author: 'Susan Faludi (1991)', note: 'Análisis riguroso de las oleadas antifeministas y sus estrategias retóricas.' },
+                    { title: 'Neomachismo: El nuevo rostro del patriarcado', author: 'Miguel Lorente Acosta (2014)', note: 'Estudio jurídico y sociológico que desmonta los mitos sobre denuncias falsas y leyes de igualdad.' },
+                    { title: 'Hombres que odian a las mujeres', author: 'Laura Bates (2020)', note: 'Investigación periodística sobre el funcionamiento de la manosfera digital.' }
+                ]
+            },
+            tradicionalismo: {
+                id: 'tradicionalismo',
+                name: 'Eje Complementarista Tradicional',
+                stream: 'Roles Clásicos y Autoridad Familiar',
+                color: '#475569',
+                isFeminist: false,
+                tagline: 'Defiende la complementariedad doméstica tradicional y la primacía familiar.',
+                description: 'Prioriza la división clásica de responsabilidades dentro del hogar y recela de la coeducación afectivo-sexual en las escuelas o de la intervención estatal en la vida familiar.',
+                books: [
+                    { title: 'El género en disputa', author: 'Judith Butler (1990)', note: 'Crítica filosófica a la naturalización de los roles tradicionales de género.' },
+                    { title: 'La mística de la feminidad', author: 'Betty Friedan (1963)', note: 'Estudio sobre los costes vitales del ideal doméstico tradicional.' },
+                    { title: 'Teoría feminista: de los márgenes al centro', author: 'bell hooks (1984)', note: 'Reflexión sobre familia, comunidad y democratización de los hogares.' }
+                ]
+            },
+            neoliberal: {
+                id: 'neoliberal',
+                name: 'Eje Individualismo Anti-Cuotas',
+                stream: 'Meritocracia Estricta y Posfeminismo de Mercado',
+                color: '#64748B',
+                isFeminist: false,
+                tagline: 'Atribuye las brechas únicamente a decisiones individuales libres.',
+                description: 'Sostiene que la igualdad formal ya está cumplida y rechaza cuotas, auditorías salariales o medidas estructurales por considerarlas injerencias en el libre mercado.',
+                books: [
+                    { title: 'Mujeres invisibles', author: 'Caroline Criado Perez (2019)', note: 'Demuestra con datos estadísticos por qué los sistemas aparentemente neutros tienen sesgos estructurales.' },
+                    { title: 'Feminismo para el 99%', author: 'Nancy Fraser y colaboradoras (2019)', note: 'Crítica al individualismo meritocrático que ignora los trabajos de cuidados.' },
+                    { title: 'Economía feminista: Visibilizar lo invisible', author: 'Cristina Carrasco (2014)', note: 'Análisis económico sobre brechas salariales, parcialidad y mercado laboral.' }
+                ]
+            },
+            biologicismo: {
+                id: 'biologicismo',
+                name: 'Eje Esencialismo Biologicista',
+                stream: 'Determinismo Hormonal y Evolutivo',
+                color: '#52525B',
+                isFeminist: false,
+                tagline: 'Explica las diferencias laborales y de cuidados por la biología innata.',
+                description: 'Atribuye la segregación profesional, la mayor dedicación femenina a los cuidados o las diferencias de liderazgo a factores hormonales o evolutivos fijos.',
+                books: [
+                    { title: 'Cuestión de sexos: Cómo la ciencia demuestra que los cerebros no tienen género', author: 'Cordelia Fine (2010)', note: 'Revisión neurocientífica que desmonta el determinismo cerebral.' },
+                    { title: 'Inferior: Cómo la ciencia malinterpretó a las mujeres', author: 'Angela Saini (2017)', note: 'Investigación científica sobre los sesgos históricos de la biología evolutiva.' },
+                    { title: 'El segundo sexo', author: 'Simone de Beauvoir (1949)', note: 'Refutación filosófica clásica del determinismo biológico como destino.' }
+                ]
+            }
+        };
+
+        function getSvgAvatar(id) {
+            const svgs = {
+                campoamor: `<svg viewBox="0 0 120 120" class="w-full h-full"><ellipse cx="60" cy="64" rx="34" ry="38" fill="#4A2C2A"/><path d="M26 66 Q20 40 42 26 Q60 16 78 26 Q100 40 94 66" fill="#3B2322"/><circle cx="60" cy="64" r="27" fill="#FDE2CE"/><path d="M34 56 Q60 36 86 56 Q84 32 60 30 Q36 32 34 56Z" fill="#3B2322"/><circle cx="50" cy="62" r="3" fill="#2E1A47"/><circle cx="70" cy="62" r="3" fill="#2E1A47"/><path d="M53 74 Q60 80 67 74" stroke="#BE185D" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M35 98 Q60 88 85 98 L90 114 L30 114 Z" fill="#7C3AED"/><rect x="74" y="76" width="22" height="16" rx="2" fill="#FFFBEB" stroke="#7C3AED" stroke-width="2"/><text x="85" y="87" font-size="8" font-weight="bold" text-anchor="middle" fill="#7C3AED">VOTO</text></svg>`,
+                beauvoir: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="28" fill="#FDE2CE"/><path d="M32 58 Q32 24 60 24 Q88 24 88 58 Q74 42 60 44 Q46 42 32 58Z" fill="#5C3A21"/><path d="M28 40 Q60 16 92 40 L84 46 Q60 28 36 46 Z" fill="#EC4899"/><circle cx="50" cy="63" r="3" fill="#2E1A47"/><circle cx="70" cy="63" r="3" fill="#2E1A47"/><path d="M54 75 Q60 79 66 75" stroke="#BE185D" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#BE185D"/><rect x="26" y="78" width="26" height="20" rx="3" fill="#FDF2F8" stroke="#BE185D" stroke-width="2"/></svg>`,
+                zetkin: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="30" r="14" fill="#9CA3AF"/><circle cx="60" cy="64" r="27" fill="#FDE2CE"/><path d="M33 58 Q36 32 60 32 Q84 32 87 58 Q72 44 60 44 Q48 44 33 58Z" fill="#D1D5DB"/><circle cx="49" cy="63" r="6" fill="none" stroke="#36244C" stroke-width="2"/><circle cx="71" cy="63" r="6" fill="none" stroke="#36244C" stroke-width="2"/><line x1="55" y1="63" x2="65" y2="63" stroke="#36244C" stroke-width="2"/><path d="M54 76 Q60 80 66 76" stroke="#BE185D" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#DC2626"/></svg>`,
+                davis: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="56" r="42" fill="#1F2937"/><circle cx="32" cy="40" r="14" fill="#1F2937"/><circle cx="88" cy="40" r="14" fill="#1F2937"/><circle cx="60" cy="24" r="15" fill="#1F2937"/><circle cx="60" cy="66" r="24" fill="#8D5524"/><circle cx="50" cy="65" r="6.5" fill="none" stroke="#F59E0B" stroke-width="2"/><circle cx="70" cy="65" r="6.5" fill="none" stroke="#F59E0B" stroke-width="2"/><line x1="56.5" y1="65" x2="63.5" y2="65" stroke="#F59E0B" stroke-width="2"/><path d="M53 77 Q60 83 67 77" stroke="#FDE68A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M36 98 Q60 88 84 98 L88 114 L32 114 Z" fill="#D97706"/></svg>`,
+                virginia: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="27" fill="#FDE2CE"/><path d="M32 62 Q32 28 60 28 Q88 28 88 62 Q76 42 60 44 Q44 42 32 62Z" fill="#6B7280"/><circle cx="50" cy="63" r="3" fill="#2E1A47"/><circle cx="70" cy="63" r="3" fill="#2E1A47"/><path d="M54 75 Q60 79 66 75" stroke="#9D174D" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#6D28D9"/><circle cx="84" cy="84" r="8" fill="#FBCFE8" stroke="#6D28D9" stroke-width="2"/></svg>`,
+                frida: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="27" fill="#F6C9A8"/><path d="M33 62 Q33 30 60 30 Q87 30 87 62" fill="#1F2937"/><circle cx="44" cy="30" r="8" fill="#EC4899"/><circle cx="60" cy="26" r="9" fill="#F43F5E"/><circle cx="76" cy="30" r="8" fill="#A855F7"/><path d="M43 56 Q60 60 77 56" stroke="#1F2937" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="50" cy="64" r="3" fill="#1F2937"/><circle cx="70" cy="64" r="3" fill="#1F2937"/><path d="M54 76 Q60 80 66 76" stroke="#BE123C" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#0D9488"/></svg>`,
+                olympe: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="34" cy="58" r="14" fill="#F3F4F6"/><circle cx="86" cy="58" r="14" fill="#F3F4F6"/><circle cx="60" cy="34" r="18" fill="#F3F4F6"/><circle cx="60" cy="65" r="26" fill="#FDE2CE"/><circle cx="50" cy="64" r="3" fill="#2E1A47"/><circle cx="70" cy="64" r="3" fill="#2E1A47"/><path d="M54 76 Q60 81 66 76" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#E11D48"/></svg>`,
+                bellhooks: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="26" fill="#7C4A27"/><path d="M32 54 Q34 22 60 22 Q86 22 88 54 Q60 44 32 54Z" fill="#EC4899"/><path d="M36 42 Q60 30 84 42" stroke="#FBBF24" stroke-width="5" fill="none"/><circle cx="50" cy="64" r="3" fill="#1F2937"/><circle cx="70" cy="64" r="3" fill="#1F2937"/><path d="M53 76 Q60 82 67 76" stroke="#FDE68A" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#EA580C"/></svg>`,
+                manosfera: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M44 68 L60 42 L76 68 Z" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="60" r="4" fill="#334155"/></svg>`,
+                tradicionalismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M38 62 L60 42 L82 62 V82 H38 Z" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round"/></svg>`,
+                neoliberal: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><polyline points="38,74 54,60 66,66 82,44" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                biologicismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M46 38 C74 48, 46 72, 74 82 M74 38 C46 48, 74 72, 46 82" fill="none" stroke="#52525B" stroke-width="3.5" stroke-linecap="round"/></svg>`
+            };
+            return svgs[id] || svgs.campoamor;
+        }
+
+        function renderAvatarMarkup(id, extraClass = 'w-full h-full object-contain blend-multiply-img') {
+            const customUrl = CUSTOM_IMAGE_URLS[id];
+            const localFile = DEFAULT_LOCAL_IMAGE_FILES[id];
+            const svgFallback = getSvgAvatar(id);
+
+            if (customUrl) {
+                return `<img src="${customUrl}" alt="${PROFILES[id]?.name || id}" class="${extraClass}" onerror="this.outerHTML=\`${svgFallback.replace(/"/g, '&quot;')}\`">`;
+            }
+            if (localFile) {
+                return `<img src="${encodeURI(localFile)}" alt="${PROFILES[id]?.name || id}" class="${extraClass}" onerror="this.outerHTML=\`${svgFallback.replace(/"/g, '&quot;')}\`">`;
+            }
+            return svgFallback;
+        }
+
+        // =========================================================================
+        // 3. BANCO DE 46 PREGUNTAS DOCUMENTADAS CON DATOS OFICIALES Y BIBLIOGRAFÍA
+        // =========================================================================
+        const QUESTIONS = [
+            {
+                category: 'Economía y Empleo',
+                text: 'En la Unión Europea, las mujeres ganan de media alrededor de un 12% menos por hora que los hombres. ¿Cuál es la principal medida para reducir esta brecha?',
+                fact: 'Según Eurostat (2024), la brecha salarial de género sin ajustar en la UE se sitúa en el 12,0%, acentuándose en sectores feminizados y puestos directivos.',
+                sourceName: 'Eurostat — Gender Pay Gap Statistics',
+                sourceUrl: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Gender_pay_gap_statistics',
+                book: 'Economía feminista: Visibilizar lo invisible — Cristina Carrasco',
+                options: [
+                    { text: 'Auditorías retributivas obligatorias, transparencia salarial y revalorización de sectores feminizados.', weights: { zetkin: 3, campoamor: 2 } },
+                    { text: 'Incentivos fiscales y planes voluntarios de promoción femenina en consejos de administración.', weights: { campoamor: 3, virginia: 1 } },
+                    { text: 'No intervenir: la diferencia responde a elecciones libres de carrera y horarios entre hombres y mujeres.', weights: { neoliberal: 3, biologicismo: 1 } },
+                    { text: 'Fomentar que un miembro de la pareja priorice el hogar mientras el otro lidera el ingreso principal.', weights: { tradicionalismo: 3, biologicismo: 1 } }
+                ]
+            },
+            {
+                category: 'Cuidados y Trabajo Doméstico',
+                text: 'Las mujeres dedican más del doble de horas semanales que los hombres al trabajo doméstico y de cuidados no remunerado. ¿Cómo debería abordarse?',
+                fact: 'La Organización Internacional del Trabajo (OIT) estima que las mujeres realizan el 76,2% del total de horas de trabajo de cuidados no remunerado en el mundo.',
+                sourceName: 'OIT — El trabajo de cuidados y los trabajadores del cuidado',
+                sourceUrl: 'https://www.ilo.org/es/publications',
+                book: 'Calibán y la bruja — Silvia Federici',
+                options: [
+                    { text: 'Creando una red pública universal de escuelas infantiles, atención a la dependencia y permisos iguales e intransferibles.', weights: { zetkin: 3, bellhooks: 2 } },
+                    { text: 'Educando en corresponsabilidad emocional y redistribuyendo las tareas dentro de cada hogar y comunidad.', weights: { bellhooks: 3, beauvoir: 2 } },
+                    { text: 'Cada pareja debe pactar libremente su reparto doméstico sin intervención ni gasto público adicional.', weights: { neoliberal: 3, tradicionalismo: 1 } },
+                    { text: 'Las mujeres tienen mayor predisposición biológica y maternal para el cuidado cotidiano.', weights: { biologicismo: 3, tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Representación Política',
+                text: '¿Qué opinas de las leyes de paridad o listas cremallera en parlamentos, gobiernos y altos tribunales?',
+                fact: 'Según ONU Mujeres y la Unión Interparlamentaria (2024), las mujeres ocupan solo el 26,9% de los escaños parlamentarios a nivel mundial.',
+                sourceName: 'ONU Mujeres — Mujeres en la política',
+                sourceUrl: 'https://www.unwomen.org/es/what-we-do/leadership-and-political-participation/facts-and-figures',
+                book: 'El voto femenino y yo — Clara Campoamor',
+                options: [
+                    { text: 'Son indispensables: sin democracia paritaria las instituciones carecen de plena legitimidad representativa.', weights: { campoamor: 3, olympe: 3 } },
+                    { text: 'Son útiles como punto de partida, siempre que incluyan también a mujeres racializadas y de clase trabajadora.', weights: { davis: 3, zetkin: 2 } },
+                    { text: 'Son injustas porque anteponen el sexo al mérito individual de cada candidato o candidata.', weights: { neoliberal: 3, manosfera: 1 } },
+                    { text: 'La menor presencia femenina en política refleja simplemente menor interés natural por la competición por el poder.', weights: { biologicismo: 3 } }
+                ]
+            },
+            {
+                category: 'Violencia Machista',
+                text: 'Ante la violencia ejercida contra las mujeres por el hecho de serlo, ¿qué enfoque jurídico y social consideras más eficaz?',
+                fact: 'La OMS estima que casi 1 de cada 3 mujeres en el mundo (30%) ha sufrido violencia física o sexual por parte de su pareja o terceros a lo largo de su vida.',
+                sourceName: 'OMS — Violencia contra la mujer',
+                sourceUrl: 'https://www.who.int/es/news-room/fact-sheets/detail/violence-against-women',
+                book: 'Neomachismo: El nuevo rostro del patriarcado — Miguel Lorente',
+                options: [
+                    { text: 'Leyes específicas de protección integral, juzgados especializados, recursos habitacionales y prevención educativa.', weights: { olympe: 3, campoamor: 2, davis: 1 } },
+                    { text: 'Un abordaje comunitario y pedagógico que transforme los modelos violentos de masculinidad desde la infancia.', weights: { bellhooks: 3, beauvoir: 1 } },
+                    { text: 'Eliminar las leyes específicas de género porque rompen la igualdad ante la ley y perjudican a los hombres.', weights: { manosfera: 3, neoliberal: 1 } },
+                    { text: 'Tratarlo únicamente como conflictos domésticos privados con penas individuales sin perspectiva de género.', weights: { tradicionalismo: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Interseccionalidad',
+                text: '¿Deben las políticas de igualdad incorporar variables como el origen étnico, la situación administrativa o el código postal?',
+                fact: 'Los informes de la Agencia de Derechos Fundamentales de la UE (FRA) muestran que las mujeres migrantes y racializadas sufren tasas de precariedad y discriminación significativamente más altas.',
+                sourceName: 'EU FRA — Being Black in the EU / Gender & Migration',
+                sourceUrl: 'https://fra.europa.eu/en',
+                book: 'Mujeres, raza y clase — Angela Y. Davis',
+                options: [
+                    { text: 'Sí, absolutamente: sin perspectiva interseccional el feminismo deja atrás a las mujeres más vulnerables.', weights: { davis: 3, bellhooks: 2 } },
+                    { text: 'Sí, vinculándolo especialmente a los derechos laborales y sindicales de los sectores más precarizados.', weights: { zetkin: 3, davis: 2 } },
+                    { text: 'La ley debe ser ciega al origen y al género, tratando a cada ciudadano estrictamente como individuo.', weights: { neoliberal: 3, campoamor: 1 } },
+                    { text: 'Hablar de interseccionalidad fragmenta la sociedad en colectivos enfrentados.', weights: { manosfera: 2, tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Lenguaje y Cultura',
+                text: '¿Qué papel juega el lenguaje inclusivo y la revisión del canon cultural en la igualdad entre mujeres y hombres?',
+                fact: 'La UNESCO señala que las mujeres representan menos del 25% de las personas nombradas o entrevistadas en las noticias de medios tradicionales a nivel global.',
+                sourceName: 'UNESCO — Igualdad de género en los medios',
+                sourceUrl: 'https://www.unesco.org/es/gender-equality',
+                book: 'Una habitación propia — Virginia Woolf',
+                options: [
+                    { text: 'Nombrar lo femenino y recuperar referentes silenciadas transforma nuestra forma de imaginar quién tiene autoridad.', weights: { virginia: 3, beauvoir: 2 } },
+                    { text: 'Es importante visibilizar a las mujeres en la cultura, aunque lo prioritario siguen siendo los derechos materiales.', weights: { zetkin: 2, campoamor: 2 } },
+                    { text: 'El masculino genérico es totalmente neutro y modificar el lenguaje es una imposición ideológica innecesaria.', weights: { manosfera: 2, tradicionalismo: 2 } },
+                    { text: 'Cada persona debe hablar como quiera sin guías institucionales ni cuotas culturales.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Educación Sexual y Coeducación',
+                text: '¿Debe impartirse educación afectivo-sexual integral y en igualdad de género de forma obligatoria en los centros educativos?',
+                fact: 'La UNESCO concluye en sus orientaciones técnicas internacionales que la educación sexual integral reduce la violencia de género y retrasa el inicio de relaciones de riesgo.',
+                sourceName: 'UNESCO — Orientaciones técnicas internacionales sobre educación en sexualidad',
+                sourceUrl: 'https://www.unesco.org/es/health-education/cse',
+                book: 'El feminismo es para todo el mundo — bell hooks',
+                options: [
+                    { text: 'Sí, es clave para enseñar consentimiento, respeto mutuo y desmontar estereotipos sexistas desde la infancia.', weights: { bellhooks: 3, beauvoir: 2, olympe: 1 } },
+                    { text: 'Sí, enfocada en derechos cívicos, salud reproductiva basada en evidencia científica y prevención del abuso.', weights: { campoamor: 2, frida: 2 } },
+                    { text: 'No; la educación moral y afectiva corresponde exclusivamente a los padres y madres en el ámbito familiar.', weights: { tradicionalismo: 3, manosfera: 1 } },
+                    { text: 'Solo deberían darse nociones biológicas básicas sobre anatomía y reproducción.', weights: { biologicismo: 3, tradicionalismo: 1 } }
+                ]
+            },
+            {
+                category: 'Salud y Sesgo Médico',
+                text: 'Históricamente, muchos ensayos clínicos y protocolos médicos se diseñaron tomando el cuerpo masculino como estándar. ¿Qué debería hacerse?',
+                fact: 'Estudios publicados en The Lancet y datos de la OMS evidencian retrasos diagnósticos en mujeres en patologías cardiovasculares, dolor crónico y endometriosis.',
+                sourceName: 'OMS — Salud de la mujer y equidad de género',
+                sourceUrl: 'https://www.who.int/es/health-topics/women-s-health',
+                book: 'Mujeres invisibles — Caroline Criado Perez',
+                options: [
+                    { text: 'Exigir paridad en ensayos clínicos, financiar investigación en salud femenina y formar al personal sanitario sin sesgos.', weights: { frida: 3, virginia: 2 } },
+                    { text: 'Garantizar además acceso gratuito y universal a salud menstrual, anticoncepción y atención psicológica.', weights: { zetkin: 2, frida: 2, davis: 1 } },
+                    { text: 'La medicina actual ya funciona con criterios objetivos y no necesita una agenda de género.', weights: { neoliberal: 2, manosfera: 2 } },
+                    { text: 'Las diferencias médicas se deben simplemente a que hombres y mujeres tienen naturalezas biológicas distintas.', weights: { biologicismo: 3 } }
+                ]
+            },
+            {
+                category: 'Cuerpo y Cánones Estéticos',
+                text: 'La presión estética sobre el cuerpo femenino (cirugías, antienvejecimiento, delgadez) crece entre adolescentes en redes sociales. ¿Cómo lo interpretas?',
+                fact: 'Informes de UNICEF y la APA alertan de que el uso intensivo de filtros y redes visuales incrementa la insatisfacción corporal en chicas jóvenes.',
+                sourceName: 'UNICEF — Salud mental y bienestar adolescente',
+                sourceUrl: 'https://www.unicef.org/es',
+                book: 'El mito de la belleza — Naomi Wolf',
+                options: [
+                    { text: 'Es una forma de disciplina social que mercantiliza la inseguridad femenina; hay que reivindicar cuerpos libres y diversos.', weights: { frida: 3, beauvoir: 2 } },
+                    { text: 'Hay que regular la publicidad engañosa y educar en espíritu crítico frente a la industria cosmética y digital.', weights: { virginia: 2, bellhooks: 2 } },
+                    { text: 'Si una mujer adulta elige operarse o seguir rutinas estéticas, es puro empoderamiento y libre elección individual.', weights: { neoliberal: 3 } },
+                    { text: 'La preocupación por la belleza femenina es un rasgo natural vinculado a la atracción entre sexos.', weights: { biologicismo: 3, tradicionalismo: 1 } }
+                ]
+            },
+            {
+                category: 'Ciencia y Tecnología (STEM)',
+                text: 'Las mujeres representan menos del 30% del personal investigador mundial y son minoría en ingenierías e informática. ¿Por qué ocurre?',
+                fact: 'Según el Instituto de Estadística de la UNESCO, solo el 29,3% de quienes se dedican a la investigación científica en el mundo son mujeres.',
+                sourceName: 'UNESCO — Mujeres en la ciencia',
+                sourceUrl: 'https://uis.unesco.org/',
+                book: 'Inferior: Cómo la ciencia malinterpretó a las mujeres — Angela Saini',
+                options: [
+                    { text: 'Por estereotipos culturales desde la niñez, falta de referentes visibles y techos de cristal en la carrera académica.', weights: { virginia: 3, campoamor: 2 } },
+                    { text: 'Por la precariedad de los contratos de investigación, que penaliza especialmente la maternidad y los cuidados.', weights: { zetkin: 3, beauvoir: 1 } },
+                    { text: 'Porque las mujeres prefieren de forma natural profesiones centradas en personas y los hombres en objetos o sistemas.', weights: { biologicismo: 3, neoliberal: 1 } },
+                    { text: 'No existe ninguna barrera; las becas actuales para mujeres en STEM incluso discriminan a los varones.', weights: { manosfera: 3 } }
+                ]
+            },
+            {
+                category: 'Inteligencia Artificial y Algoritmos',
+                text: 'Se ha documentado que algoritmos de selección de personal y reconocimiento facial reproducen sesgos sexistas y racistas. ¿Qué medida es prioritaria?',
+                fact: 'La UNESCO (2021) aprobó la Recomendación sobre la Ética de la IA advirtiendo de que los datos históricos sesgados amplifican desigualdades de género.',
+                sourceName: 'UNESCO — Ética de la Inteligencia Artificial',
+                sourceUrl: 'https://www.unesco.org/es/artificial-intelligence/recommendation-ethics',
+                book: 'Armas de destrucción matemática — Cathy O’Neil',
+                options: [
+                    { text: 'Auditorías algorítmicas independientes, transparencia de datos y equipos diversos en el diseño tecnológico.', weights: { davis: 3, campoamor: 2 } },
+                    { text: 'Regulación pública estricta para impedir que las empresas automaticen discriminaciones laborales.', weights: { zetkin: 3, olympe: 1 } },
+                    { text: 'Los algoritmos solo reflejan datos estadísticos reales; regularlos frena la innovación empresarial.', weights: { neoliberal: 3 } },
+                    { text: 'Las diferencias en resultados algorítmicos reflejan comportamientos reales distintos entre hombres y mujeres.', weights: { biologicismo: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Pensiones y Vejez',
+                text: 'En la mayoría de países europeos, las pensiones de jubilación de las mujeres son un 25% más bajas que las de los hombres. ¿Cómo corregirlo?',
+                fact: 'Eurostat registra una brecha de género en las pensiones cercana al 25,4% en la UE debido a carreras laborales interrumpidas por cuidados y contratos parciales.',
+                sourceName: 'Eurostat — Gender Pension Gap',
+                sourceUrl: 'https://ec.europa.eu/eurostat',
+                book: 'Feminismo para el 99% — Nancy Fraser y colaboradoras',
+                options: [
+                    { text: 'Computando plenamente los periodos de cuidado como tiempo cotizado y garantizando pensiones mínimas dignas.', weights: { zetkin: 3, campoamor: 2 } },
+                    { text: 'Reconociendo además los derechos de las trabajadoras del hogar y cuidadoras migrantes que sostienen el sistema.', weights: { davis: 3, zetkin: 2 } },
+                    { text: 'Cada persona debe cobrar estrictamente según lo que haya cotizado individualmente en el mercado laboral.', weights: { neoliberal: 3 } },
+                    { text: 'La pensión familiar debería articularse en torno al sustento principal del hogar.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Carga Mental',
+                text: 'Más allá de ejecutar tareas, ¿cómo valoras el concepto de "carga mental" (planificar, recordar citas médicas, compras y logística familiar)?',
+                fact: 'Encuestas de uso del tiempo en la UE muestran que incluso en hogares donde ambos trabajan a tiempo completo, la planificación doméstica recae mayoritariamente en ellas.',
+                sourceName: 'EIGE — Índice de Igualdad de Género (Tiempo y Cuidados)',
+                sourceUrl: 'https://eige.europa.eu/gender-equality-index',
+                book: 'No me acuerdo de nada — Nora Ephron / Ensayos sobre carga mental',
+                options: [
+                    { text: 'Es una forma invisible de trabajo no remunerado que resta tiempo propio, descanso y desarrollo creativo a las mujeres.', weights: { virginia: 3, beauvoir: 2 } },
+                    { text: 'Requiere un cambio cultural profundo en cómo educamos a los varones en la responsabilidad afectiva y doméstica.', weights: { bellhooks: 3, zetkin: 1 } },
+                    { text: 'Es un concepto exagerado; organizar la casa es algo cotidiano que cada pareja resuelve a su manera.', weights: { neoliberal: 2, manosfera: 2 } },
+                    { text: 'Las mujeres tienen de forma natural mayor capacidad organizativa y atención al detalle familiar.', weights: { biologicismo: 2, tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Urbanismo y Espacio Público',
+                text: 'El urbanismo con perspectiva de género propone mejorar la iluminación, las frecuencias de transporte nocturno y las aceras accesibles. ¿Qué opinas?',
+                fact: 'ONU-Hábitat señala que el diseño urbano tradicional se pensó para desplazamientos lineales casa-trabajo, ignorando rutas de cuidado y seguridad nocturna.',
+                sourceName: 'ONU-Hábitat — Urbanismo y Género',
+                sourceUrl: 'https://unhabitat.org/',
+                book: 'Urbanismo feminista — Col·lectiu Punt 6',
+                options: [
+                    { text: 'Es una mejora práctica que hace las ciudades más seguras, habitables y accesibles para mujeres, mayores e infancia.', weights: { davis: 2, frida: 2, zetkin: 2 } },
+                    { text: 'Garantiza el derecho efectivo de las mujeres a ocupar el espacio público a cualquier hora sin miedo.', weights: { olympe: 3, virginia: 1 } },
+                    { text: 'Es un gasto superfluo; el asfalto y las farolas no tienen género.', weights: { manosfera: 3, neoliberal: 1 } },
+                    { text: 'La seguridad ciudadana se resuelve únicamente con más presencia policial, no con urbanismo.', weights: { tradicionalismo: 2, manosfera: 1 } }
+                ]
+            },
+            {
+                category: 'Ecofeminismo y Clima',
+                text: 'Según la ONU, el 80% de las personas desplazadas por emergencias climáticas son mujeres y niñas. ¿Ves relación entre ecología y feminismo?',
+                fact: 'El Programa de las Naciones Unidas para el Desarrollo (PNUD) documenta que las mujeres sufren de forma desproporcionada la escasez de agua y alimentos tras desastres climáticos.',
+                sourceName: 'ONU Mujeres / PNUD — Género y Cambio Climático',
+                sourceUrl: 'https://www.unwomen.org/es',
+                book: 'Ecofeminismo — Vandana Shiva y Maria Mies',
+                options: [
+                    { text: 'Sí: el mismo modelo que explota los recursos naturales sin límites infravalora los cuidados que sostienen la vida.', weights: { davis: 2, bellhooks: 2, zetkin: 2 } },
+                    { text: 'Las mujeres rurales e indígenas deben liderar las políticas de transición ecológica y soberanía alimentaria.', weights: { davis: 3, frida: 1 } },
+                    { text: 'Son dos agendas completamente distintas que no deberían mezclarse.', weights: { neoliberal: 2, campoamor: 1 } },
+                    { text: 'El ecologismo de género es una moda ideológica que frena el crecimiento económico.', weights: { manosfera: 3 } }
+                ]
+            },
+            {
+                category: 'Derechos Sexuales y Reproductivos',
+                text: '¿Cuál es tu postura sobre el derecho al aborto seguro, legal y gratuito dentro del sistema sanitario público?',
+                fact: 'La OMS afirma que el acceso al aborto seguro es un componente esencial de la atención sanitaria integral y reduce drásticamente la mortalidad materna.',
+                sourceName: 'OMS — Atención para el aborto',
+                sourceUrl: 'https://www.who.int/es/news-room/fact-sheets/detail/abortion',
+                book: 'El segundo sexo — Simone de Beauvoir',
+                options: [
+                    { text: 'Es un derecho fundamental de autonomía corporal y salud pública que debe garantizarse sin estigmas ni trabas.', weights: { beauvoir: 3, frida: 3, olympe: 1 } },
+                    { text: 'Debe ser legal, seguro y acompañado de políticas sociales para que ninguna mujer aborte por falta de recursos.', weights: { zetkin: 2, bellhooks: 2, campoamor: 1 } },
+                    { text: 'Debe restringirse severamente o prohibirse para proteger la vida desde la concepción.', weights: { tradicionalismo: 3 } },
+                    { text: 'Debería ser legal pero sufragado de forma privada, no con impuestos públicos.', weights: { neoliberal: 2, manosfera: 1 } }
+                ]
+            },
+            {
+                category: 'Violencia Obstétrica',
+                text: 'Muchas mujeres denuncian intervenciones médicas sin consentimiento informado o trato paternalista durante el parto. ¿Cómo debe abordarse?',
+                fact: 'La Relatora Especial de la ONU sobre la violencia contra la mujer publicó en 2019 un informe específico sobre el maltrato y la violencia durante la atención al parto.',
+                sourceName: 'ONU — Informe sobre violencia obstétrica (A/74/137)',
+                sourceUrl: 'https://www.ohchr.org/es',
+                book: 'Parir — Ibone Olza',
+                options: [
+                    { text: 'Reconociéndola en protocolos sanitarios, garantizando el parto respetado y el consentimiento informado real.', weights: { frida: 3, olympe: 2 } },
+                    { text: 'Dotando de más matronas, tiempo y ratios dignas a la sanidad pública para humanizar la atención.', weights: { zetkin: 3, bellhooks: 1 } },
+                    { text: 'Es un término injusto que criminaliza a los profesionales médicos cuando toman decisiones clínicas.', weights: { manosfera: 2, neoliberal: 2 } },
+                    { text: 'En el parto lo único que importa es el criterio técnico del médico sin cuestionamientos.', weights: { tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Sujeto Político del Feminismo',
+                text: 'Dentro del movimiento feminista existe debate sobre la inclusión de las mujeres trans en las políticas y espacios de igualdad. ¿Cuál es tu posición?',
+                fact: 'ONU Mujeres y el Consejo de Europa respaldan marcos de igualdad inclusivos que protegen tanto los derechos de las mujeres como la no discriminación por identidad de género.',
+                sourceName: 'Consejo de Europa — Igualdad de género e inclusión',
+                sourceUrl: 'https://www.coe.int/en/web/genderequality',
+                book: 'El género en disputa — Judith Butler',
+                options: [
+                    { text: 'El feminismo debe ser inclusivo y defender juntas a mujeres cis y trans frente a la violencia y la discriminación.', weights: { davis: 3, bellhooks: 2, beauvoir: 1 } },
+                    { text: 'Hay que garantizar los derechos humanos de las personas trans manteniendo a la vez estadísticas desagregadas por sexo.', weights: { campoamor: 2, olympe: 2 } },
+                    { text: 'La categoría política del feminismo debe basarse exclusivamente en el sexo biológico de nacimiento.', weights: { biologicismo: 2, virginia: 1 } },
+                    { text: 'Todo este debate demuestra que las políticas de identidad carecen de rigor científico.', weights: { manosfera: 2, neoliberal: 1 } }
+                ]
+            },
+            {
+                category: 'Discapacidad y Género',
+                text: 'Las mujeres con discapacidad sufren mayores tasas de desempleo y violencia que los hombres con discapacidad y las mujeres sin ella. ¿Qué prioridad marcas?',
+                fact: 'El Comité de la ONU sobre los Derechos de las Personas con Discapacidad destaca la doble discriminación que enfrentan las mujeres y niñas con discapacidad.',
+                sourceName: 'ONU — Mujeres y niñas con discapacidad',
+                sourceUrl: 'https://www.un.org/development/desa/disabilities/',
+                book: 'Cuerpos sin vergüenza — Reflexiones sobre anticapacitismo',
+                options: [
+                    { text: 'Garantizar autonomía personal, asistencia sexual/reproductiva digna y accesibilidad universal en todo recurso feminista.', weights: { frida: 3, davis: 3 } },
+                    { text: 'Cuotas específicas de empleo protegido y apoyo económico público para la vida independiente.', weights: { zetkin: 2, campoamor: 2 } },
+                    { text: 'Basta con aplicar las leyes generales de discapacidad sin añadir otra capa de género.', weights: { neoliberal: 2, manosfera: 1 } },
+                    { text: 'El cuidado de las personas con discapacidad debe recaer principalmente en el entorno familiar.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Deporte Femenino',
+                text: 'Aunque el deporte femenino bate récords de audiencia, sigue recibiendo una fracción mínima de patrocinios y cobertura televisiva. ¿Qué hacer?',
+                fact: 'La UNESCO estima que el deporte femenino recibe alrededor del 4% de la cobertura mediática deportiva total pese a representar más del 40% de participantes.',
+                sourceName: 'UNESCO — Mujeres y Deporte',
+                sourceUrl: 'https://www.unesco.org/es/sport-and-anti-doping',
+                book: 'Mujeres invisibles — Caroline Criado Perez',
+                options: [
+                    { text: 'Equiparar premios en competiciones públicas, exigir retransmisiones en medios públicos y profesionalizar ligas.', weights: { campoamor: 3, olymp: 2, olympe: 2 } },
+                    { text: 'Garantizar convenios colectivos dignos, salarios mínimos y protección de la maternidad para las deportistas.', weights: { zetkin: 3, frida: 1 } },
+                    { text: 'Los salarios deportivos los dicta estrictamente la audiencia y el mercado; no se debe intervenir.', weights: { neoliberal: 3, manosfera: 1 } },
+                    { text: 'El deporte masculino genera más interés porque es naturalmente más rápido y espectacular.', weights: { biologicismo: 3 } }
+                ]
+            },
+            {
+                category: 'Maternidad y Conciliación',
+                text: 'La llamada "penalización por maternidad" hace que los ingresos de las mujeres caigan tras tener su primer hijo, mientras los de los hombres no varían. ¿Cómo resolverlo?',
+                fact: 'Investigaciones de Henrik Kleven (NBER) demuestran que en países europeos el 80% de la brecha salarial restante surge tras el nacimiento del primer hijo.',
+                sourceName: 'OIT / NBER — Motherhood Penalty Research',
+                sourceUrl: 'https://www.ilo.org/',
+                book: 'Mamá desobediente — Esther Vivas',
+                options: [
+                    { text: 'Permisos iguales, obligatorios e intransferibles para ambos progenitores y escuelas infantiles gratuitas de 0 a 3 años.', weights: { zetkin: 3, campoamor: 2, bellhooks: 1 } },
+                    { text: 'Transformar la cultura empresarial para eliminar el presentismo y valorar la corresponsabilidad paterna.', weights: { bellhooks: 3, virginia: 1 } },
+                    { text: 'Es lógico que quien reduce su jornada para cuidar gane menos; es una elección familiar privada.', weights: { neoliberal: 3, tradicionalismo: 1 } },
+                    { text: 'La madre debe poder dedicarse en exclusiva a la crianza temprana porque el vínculo biológico es insustituible.', weights: { tradicionalismo: 3, biologicismo: 2 } }
+                ]
+            },
+            {
+                category: 'Amor Romántico y Relaciones',
+                text: '¿Consideras que los mitos tradicionales del "amor romántico" (celos como prueba de amor, sacrificio femenino total) influyen en la desigualdad de pareja?',
+                fact: 'Estudios sociológicos sobre juventud europea muestran una correlación entre la interiorización de mitos románticos posesivos y la tolerancia al control digital en pareja.',
+                sourceName: 'EIGE — Cyber violence against women and girls',
+                sourceUrl: 'https://eige.europa.eu/',
+                book: 'Todo sobre el amor — bell hooks',
+                options: [
+                    { text: 'Sí: hay que construir vínculos basados en el cuidado mutuo, la libertad individual y el respeto sin posesión.', weights: { bellhooks: 3, beauvoir: 3 } },
+                    { text: 'Sí, y es fundamental trabajarlo con adolescentes para prevenir el control y la violencia psicológica.', weights: { virginia: 2, olympe: 2 } },
+                    { text: 'Son exageraciones sociológicas; el romanticismo clásico es valioso y no causa violencia.', weights: { tradicionalismo: 3, manosfera: 1 } },
+                    { text: 'Los celos son un mecanismo evolutivo natural en la especie humana.', weights: { biologicismo: 3 } }
+                ]
+            },
+            {
+                category: 'Justicia y Credibilidad',
+                text: 'En casos de agresión sexual sin testigos, el debate suele girar en torno al consentimiento y la credibilidad de la víctima. ¿Qué enfoque jurídico prefieres?',
+                fact: 'El Convenio de Estambul del Consejo de Europa (artículo 36) establece que el consentimiento debe darse voluntariamente como resultado de la libre voluntad de la persona.',
+                sourceName: 'Consejo de Europa — Convenio de Estambul',
+                sourceUrl: 'https://www.coe.int/en/web/istanbul-convention',
+                book: 'Teoría King Kong — Virginie Despentes',
+                options: [
+                    { text: 'Situar el consentimiento expreso en el centro de la ley y evitar interrogatorios revictimizantes en los juzgados.', weights: { olympe: 3, campoamor: 2, beauvoir: 1 } },
+                    { text: 'Acompañar las reformas legales con formación especializada para jueces, policías y personal forense.', weights: { davis: 2, campoamor: 2 } },
+                    { text: 'Estas reformas invierten la carga de la prueba y vulneran la presunción de inocencia de los hombres.', weights: { manosfera: 3 } },
+                    { text: 'Debe mantenerse el esquema penal clásico exigiendo prueba de violencia o intimidación física.', weights: { tradicionalismo: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Teletrabajo y Flexibilidad',
+                text: 'El teletrabajo se presenta a menudo como una solución para conciliar, pero algunos estudios advierten que puede reforzar los roles tradicionales. ¿Qué opinas?',
+                fact: 'Eurofound advirtió tras la pandemia que las mujeres que teletrabajan asumen más interrupciones por tareas domésticas que los hombres en la misma modalidad.',
+                sourceName: 'Eurofound — Telework and Gender Equality',
+                sourceUrl: 'https://www.eurofound.europa.eu/',
+                book: 'Una habitación propia — Virginia Woolf',
+                options: [
+                    { text: 'Debe ir acompañado de desconexión digital y corresponsabilidad real, para que no se convierta en doble jornada en casa.', weights: { virginia: 3, zetkin: 2 } },
+                    { text: 'Es una herramienta positiva para la autonomía profesional si las empresas evalúan por objetivos y no por presencia.', weights: { campoamor: 3, bellhooks: 1 } },
+                    { text: 'Permite a las mujeres compatibilizar mejor su papel principal en el hogar con un ingreso complementario.', weights: { tradicionalismo: 3 } },
+                    { text: 'Es un acuerdo libre entre empresa y trabajador que no requiere regulación de género.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Sindicalismo y Sectores Feminizados',
+                text: 'Trabajos esenciales como la limpieza, la ayuda a domicilio o la enfermería tienen salarios más bajos que sectores masculinizados equivalentes. ¿Cómo actuar?',
+                fact: 'La OIT subraya que la infravaloración histórica de los trabajos asociados a habilidades "femeninas" explica gran parte de la brecha salarial estructural.',
+                sourceName: 'OIT — Igualdad salarial por trabajo de igual valor',
+                sourceUrl: 'https://www.ilo.org/',
+                book: 'La cuestión femenina — Clara Zetkin',
+                options: [
+                    { text: 'Aplicando el principio de "igual salario por trabajo de igual valor", subiendo salarios mínimos y fortaleciendo convenios.', weights: { zetkin: 3, davis: 2 } },
+                    { text: 'Publificando servicios externos precarizados y dignificando las condiciones de las trabajadoras.', weights: { zetkin: 3, bellhooks: 1 } },
+                    { text: 'Los salarios dependen de la productividad y de la oferta y demanda de cada sector, no del género.', weights: { neoliberal: 3 } },
+                    { text: 'Los trabajos masculinizados suelen requerir mayor esfuerzo físico o riesgo, lo que justifica la diferencia.', weights: { biologicismo: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Laicismo y Libertad Religiosa',
+                text: '¿Cómo debe conjugar el feminismo la defensa del laicismo con el respeto a las mujeres creyentes o que llevan símbolos religiosos (como el velo)?',
+                fact: 'El debate entre feminismo laico y feminismo decolonial/interseccional es uno de los ejes centrales de la teoría política europea contemporánea.',
+                sourceName: 'ONU — Libertad de religión y derechos de las mujeres',
+                sourceUrl: 'https://www.ohchr.org/es',
+                book: 'Un feminismo decolonial — Françoise Vergès',
+                options: [
+                    { text: 'Defendiendo la autonomía de cada mujer sin prohibiciones que las excluyan de la educación o el empleo.', weights: { davis: 3, bellhooks: 2 } },
+                    { text: 'Garantizando instituciones públicas estrictamente laicas mientras se protege a las mujeres frente a cualquier coacción.', weights: { beauvoir: 3, olympe: 2, campoamor: 1 } },
+                    { text: 'Prohibiendo cualquier símbolo religioso visible en todo espacio público y privado.', weights: { beauvoir: 2, manosfera: 1 } },
+                    { text: 'Las tradiciones religiosas tradicionales ofrecen un marco moral positivo para la familia.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Cine, Medios y Mirada Femenina',
+                text: 'Solo alrededor del 15-20% de las películas más taquilleras están dirigidas por mujeres. ¿Tiene sentido impulsar incentivos para directoras y guionistas?',
+                fact: 'El informe "Celluloid Ceiling" y el Observatorio Audiovisual Europeo documentan una persistente infrarrepresentación femenina en dirección y guion.',
+                sourceName: 'Observatorio Audiovisual Europeo — Female Directors',
+                sourceUrl: 'https://www.obs.coe.int/',
+                book: 'Placer visual y cine narrativo — Laura Mulvey',
+                options: [
+                    { text: 'Sí: diversificar quién cuenta las historias transforma los imaginarios culturales y rompe estereotipos.', weights: { virginia: 3, frida: 2 } },
+                    { text: 'Sí, incorporando criterios de igualdad en las ayudas públicas al cine y la cultura.', weights: { campoamor: 2, davis: 2 } },
+                    { text: 'No; en el cine solo debe premiarse el talento y la taquilla sin cuotas ni subvenciones por sexo.', weights: { neoliberal: 3, manosfera: 1 } },
+                    { text: 'A las mujeres les interesa menos la dirección cinematográfica técnica.', weights: { biologicismo: 2 } }
+                ]
+            },
+            {
+                category: 'Edadismo y Mujeres Mayores',
+                text: 'Las mujeres mayores denuncian volverse "invisibles" en el ámbito laboral, mediático y cultural a partir de los 50 años. ¿Cómo lo valoras?',
+                fact: 'La OMS señala en su Informe Mundial sobre el Edadismo que la discriminación por edad se agrava al cruzarse con el género.',
+                sourceName: 'OMS — Informe mundial sobre el edadismo',
+                sourceUrl: 'https://www.who.int/es/publications/i/item/9789240016866',
+                book: 'La vejez — Simone de Beauvoir',
+                options: [
+                    { text: 'Es una doble discriminación (edad + género) que exige políticas activas de empleo y representación plural en medios.', weights: { beauvoir: 3, frida: 2, virginia: 1 } },
+                    { text: 'Hay que proteger especialmente a las mujeres mayores que viven solas con pensiones bajas y redes de cuidado comunitario.', weights: { zetkin: 3, bellhooks: 2 } },
+                    { text: 'La juventud se valora más en todos los ámbitos por razones estéticas y evolutivas naturales.', weights: { biologicismo: 3 } },
+                    { text: 'El mercado laboral prioriza la adaptabilidad tecnológica, no discrimina por género.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Pornografía y Educación Afectiva',
+                text: 'El acceso temprano de menores a pornografía violenta en internet preocupa a pedagogos y feministas. ¿Qué respuesta consideras adecuada?',
+                fact: 'Informes de Save the Children muestran que el primer acceso a contenidos pornográficos se produce de media en torno a los 11-12 años.',
+                sourceName: 'Save the Children — (Des)información sexual',
+                sourceUrl: 'https://www.savethechildren.es/',
+                book: 'El deseo de cambiar — bell hooks',
+                options: [
+                    { text: 'Verificación estricta de edad en plataformas digitales junto con educación afectivo-sexual crítica en las aulas.', weights: { bellhooks: 3, olympe: 2, frida: 1 } },
+                    { text: 'Regular la industria digital para sancionar contenidos que normalicen la violencia sexual contra las mujeres.', weights: { beauvoir: 2, campoamor: 2 } },
+                    { text: 'Control parental en casa y prohibición moral sin introducir educación sexual en los colegios.', weights: { tradicionalismo: 3 } },
+                    { text: 'No debe regularse internet; cada usuario adulto o familia es responsable de lo que consume.', weights: { neoliberal: 3, manosfera: 1 } }
+                ]
+            },
+            {
+                category: 'Cadenas Globales de Cuidados',
+                text: 'Muchas mujeres migrantes trabajan como internas cuidando mayores o niños en países ricos mientras dejan a sus propias familias lejos. ¿Qué reflexión te genera?',
+                fact: 'La OIT estima que hay más de 75 millones de trabajadores domésticos en el mundo, el 76% mujeres, gran parte en situación de informalidad.',
+                sourceName: 'OIT — Trabajo doméstico y migración',
+                sourceUrl: 'https://www.ilo.org/',
+                book: 'Un feminismo decolonial — Françoise Vergès',
+                options: [
+                    { text: 'La igualdad de unas mujeres no puede sostenerse sobre la precariedad de otras; hay que regularizar y dignificar este empleo.', weights: { davis: 3, zetkin: 3 } },
+                    { text: 'Necesitamos servicios públicos de cuidados para que ninguna familia dependa de jornadas internas abusivas.', weights: { bellhooks: 2, zetkin: 2 } },
+                    { text: 'Es un intercambio económico mutuamente beneficioso entre familias que necesitan ayuda y trabajadoras que buscan ingresos.', weights: { neoliberal: 3 } },
+                    { text: 'Cada país debe priorizar exclusivamente a sus propios ciudadanos en el mercado laboral.', weights: { tradicionalismo: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Universidad e Investigación',
+                text: '¿Consideras útil incluir formación transversal en perspectiva de género en grados como Derecho, Medicina, Arquitectura o Ingeniería?',
+                fact: 'La Comisión Europea exige planes de igualdad de género para acceder a financiación científica en el programa Horizonte Europa.',
+                sourceName: 'Comisión Europea — Gender Equality Plans in Horizon Europe',
+                sourceUrl: 'https://research-and-innovation.ec.europa.eu/',
+                book: 'Tres guineas — Virginia Woolf',
+                options: [
+                    { text: 'Sí, mejora la calidad científica y profesional al evitar sesgos en sentencias, diagnósticos y diseños urbanos.', weights: { virginia: 3, campoamor: 2, frida: 1 } },
+                    { text: 'Sí, siempre que incorpore también diversidad social, ética pública y derechos humanos.', weights: { davis: 2, olympe: 2 } },
+                    { text: 'No; es adoctrinamiento ideológico que resta tiempo a las materias técnicas.', weights: { manosfera: 3, neoliberal: 1 } },
+                    { text: 'Debería ser solo una asignatura optativa sin vínculo con la financiación científica.', weights: { neoliberal: 2 } }
+                ]
+            },
+            {
+                category: 'Política Exterior Feminista',
+                text: 'Varios países han adoptado una "Política Exterior Feminista" priorizando derechos de las mujeres en cooperación y diplomacia. ¿Qué te parece?',
+                fact: 'ONU Mujeres documenta que los acuerdos de paz en los que participan mujeres tienen un 35% más de probabilidades de durar al menos 15 años.',
+                sourceName: 'ONU Mujeres — Mujeres, paz y seguridad',
+                sourceUrl: 'https://www.unwomen.org/es',
+                book: 'Tres guineas — Virginia Woolf',
+                options: [
+                    { text: 'Un acierto: la paz duradera y los derechos humanos son imposibles sin la participación plena de las mujeres.', weights: { olympe: 3, campoamor: 2, virginia: 1 } },
+                    { text: 'Debe acompañarse de coherencia comercial, justicia climática y acogida digna a mujeres refugiadas.', weights: { davis: 3, zetkin: 2 } },
+                    { text: 'La política exterior debe guiarse únicamente por el interés nacional y la seguridad estratégica.', weights: { tradicionalismo: 2, manosfera: 2 } },
+                    { text: 'Es una etiqueta simbólica sin efectos prácticos reales.', weights: { neoliberal: 2 } }
+                ]
+            },
+            {
+                category: 'Humor y Sexismo Cotidiano',
+                text: '¿Cómo reaccionas ante chistes o comentarios sexistas habituales en grupos de amigos, trabajo o redes sociales?',
+                fact: 'La teoría del "sexismo ambivalente" (Glick y Fiske) demuestra que el humor y los micromachismos cotidianos legitiman desigualdades mayores.',
+                sourceName: 'APA — Ambivalent Sexism Research',
+                sourceUrl: 'https://www.apa.org/',
+                book: 'Los hombres me explican cosas — Rebecca Solnit',
+                options: [
+                    { text: 'Señalarlos con asertividad y pedagogía ayuda a cambiar lo que se normaliza como "inofensivo".', weights: { bellhooks: 3, virginia: 2 } },
+                    { text: 'Hay que cuestionar tanto los comentarios machistas como los clichés sobre masculinidad rígida.', weights: { beauvoir: 2, campoamor: 2 } },
+                    { text: 'Hoy en día se ha perdido el sentido del humor y se ofende por cualquier broma.', weights: { manosfera: 3, tradicionalismo: 1 } },
+                    { text: 'En el ámbito privado cada uno debe poder bromear sin autocensura.', weights: { neoliberal: 2, manosfera: 1 } }
+                ]
+            },
+            {
+                category: 'Emprendimiento y Brecha de Financiación',
+                text: 'Las startups fundadas exclusivamente por mujeres reciben menos del 3% del capital riesgo mundial. ¿Cómo debería impulsarse el emprendimiento femenino?',
+                fact: 'Informes de European Women in VC y PitchBook muestran que los equipos fundadores exclusivamente femeninos captan en torno al 2% del capital riesgo en Europa.',
+                sourceName: 'European Women in VC — Venture Capital Report',
+                sourceUrl: 'https://www.europeanwomenvc.org/',
+                book: 'Una habitación propia — Virginia Woolf',
+                options: [
+                    { text: 'Con líneas públicas de microcréditos, fondos de inversión con criterios de igualdad y redes de mentoría.', weights: { campoamor: 3, virginia: 2 } },
+                    { text: 'Apoyando especialmente cooperativas y proyectos de economía social liderados por mujeres de barrios populares.', weights: { zetkin: 3, davis: 2 } },
+                    { text: 'Los inversores buscan rentabilidad; si hay menos financiación es porque hay menos proyectos tecnológicos femeninos.', weights: { neoliberal: 3, biologicismo: 1 } },
+                    { text: 'Crear fondos solo para mujeres discrimina a los emprendedores varones.', weights: { manosfera: 3 } }
+                ]
+            },
+            {
+                category: 'Memoria Histórica',
+                text: 'En los libros de texto escolares, las mujeres siguen representando menos del 10% de las figuras históricas estudiadas. ¿Qué importancia tiene corregirlo?',
+                fact: 'Investigaciones educativas en España y Europa (como el proyecto Women’s Legacy) cifran la presencia femenina en manuales escolares en torno al 7,5%.',
+                sourceName: 'Proyecto Erasmus+ Women’s Legacy',
+                sourceUrl: 'https://womenslegacyproject.eu/',
+                book: 'El voto femenino y yo — Clara Campoamor',
+                options: [
+                    { text: 'Es esencial: recuperar a científicas, escritoras y sufragistas devuelve rigor histórico y crea referentes reales.', weights: { virginia: 3, campoamor: 2, olympe: 2 } },
+                    { text: 'Debe incluir también la historia de las mujeres trabajadoras, campesinas y anticoloniales.', weights: { davis: 2, zetkin: 2 } },
+                    { text: 'La historia debe estudiarse por relevancia de los hechos, sin forzar cuotas de género en el temario.', weights: { manosfera: 2, tradicionalismo: 2 } },
+                    { text: 'Es un detalle secundario frente a otras prioridades educativas.', weights: { neoliberal: 2 } }
+                ]
+            },
+            {
+                category: 'Feminismo Corporativo (Purplewashing)',
+                text: 'Muchas grandes marcas lanzan campañas del 8M mientras mantienen brechas salariales o subcontratas precarias. ¿Cómo ves este fenómeno?',
+                fact: 'El concepto de "purplewashing" analiza el uso del marketing feminista por corporaciones sin cambios estructurales internos.',
+                sourceName: 'OIT — Cadenas de suministro y trabajo decente',
+                sourceUrl: 'https://www.ilo.org/',
+                book: 'Feminismo para el 99% — Nancy Fraser y colaboradoras',
+                options: [
+                    { text: 'Es marketing vacío si no va acompañado de derechos laborales reales, transparencia salarial y cadenas de suministro dignas.', weights: { zetkin: 3, davis: 2 } },
+                    { text: 'Aunque sea insuficiente, ayuda a normalizar mensajes de igualdad en el espacio comercial si se exige rendición de cuentas.', weights: { campoamor: 2, virginia: 1 } },
+                    { text: 'Las empresas privadas tienen derecho a hacer el marketing que consideren rentable.', weights: { neoliberal: 3 } },
+                    { text: 'Demuestra que el feminismo se ha convertido en un negocio ideológico.', weights: { manosfera: 3 } }
+                ]
+            },
+            {
+                category: 'Trabajo Sexual y Prostitución',
+                text: 'El debate sobre la prostitución divide al feminismo entre abolicionismo y regulación laboral. ¿Cuál se acerca más a tu visión?',
+                fact: 'El Parlamento Europeo ha debatido resoluciones tanto de enfoque abolicionista (modelo nórdico) como de protección social integral para mujeres en situación de prostitución.',
+                sourceName: 'Parlamento Europeo — Derechos de la mujer e igualdad de género',
+                sourceUrl: 'https://www.europarl.europa.eu/',
+                book: 'El segundo sexo — Simone de Beauvoir / Teoría King Kong — Virginie Despentes',
+                options: [
+                    { text: 'Abolicionismo con alternativas reales: penalizar el proxenetismo y la demanda mientras se garantizan ingresos y papeles a las mujeres.', weights: { beauvoir: 3, zetkin: 2, olympe: 2 } },
+                    { text: 'Despenalización y derechos sociales/sanitarios para proteger a las mujeres frente a abusos policiales y estigma.', weights: { davis: 2, frida: 2 } },
+                    { text: 'Regularlo como una actividad económica libre entre personas adultas que consienten.', weights: { neoliberal: 3 } },
+                    { text: 'Prohibición moral estricta sancionando tanto a quienes ofrecen como a quienes consumen.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Gestación Subrogada',
+                text: '¿Cuál es tu postura respecto a la gestación subrogada (vientres de alquiler), incluso cuando se presenta como "altruista"?',
+                fact: 'El Parlamento Europeo ha condenado en varias resoluciones la gestación subrogada comercial por atentar contra la dignidad humana de la mujer y del menor.',
+                sourceName: 'Parlamento Europeo — Resoluciones sobre derechos humanos',
+                sourceUrl: 'https://www.europarl.europa.eu/',
+                book: 'Calibán y la bruja — Silvia Federici',
+                options: [
+                    { text: 'Debe prohibirse y perseguirse su comercialización: el cuerpo de las mujeres no es una incubadora ni un bien de mercado.', weights: { beauvoir: 3, zetkin: 3, olympe: 1 } },
+                    { text: 'Preocupa especialmente porque suelen ser mujeres empobrecidas o del Sur global quienes asumen los riesgos físicos.', weights: { davis: 3, frida: 2 } },
+                    { text: 'Debería permitirse de forma regulada y altruista para ayudar a parejas que no pueden gestar.', weights: { campoamor: 2, bellhooks: 1 } },
+                    { text: 'Si existe un contrato libre entre adultos, el Estado no debería prohibirlo.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Masculinidades e Igualdad',
+                text: '¿Qué papel deben desempeñar los hombres en el avance hacia la igualdad de género?',
+                fact: 'La campaña HeForShe de ONU Mujeres y estudios sobre paternidades corresponsables destacan la importancia de implicar a los varones en los cuidados.',
+                sourceName: 'ONU Mujeres — Iniciativa HeForShe',
+                sourceUrl: 'https://www.heforshe.org/es',
+                book: 'El deseo de cambiar: Hombres, masculinidad y amor — bell hooks',
+                options: [
+                    { text: 'Corresponsabilizarse en los cuidados, cuestionar privilegios cotidianos y construir masculinidades empáticas y no violentas.', weights: { bellhooks: 3, campoamor: 2 } },
+                    { text: 'Ser aliados respetuosos apoyando las reivindicaciones materiales y políticas lideradas por mujeres.', weights: { zetkin: 2, davis: 2 } },
+                    { text: 'Los hombres hoy están a la defensiva porque el feminismo los trata injustamente como culpables colectivos.', weights: { manosfera: 3 } },
+                    { text: 'Hombres y mujeres deben recuperar roles claros y complementarios en la familia.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Crisis Demográfica y Natalidad',
+                text: 'Ante la caída de la natalidad en Europa, ¿cuál es la política más justa y eficaz para quienes desean tener hijos?',
+                fact: 'Eurostat muestra que la tasa de fecundidad en la UE ha caído por debajo de 1,46 hijos por mujer, asociada a la precariedad juvenil y vivienda.',
+                sourceName: 'Eurostat — Fertility Statistics',
+                sourceUrl: 'https://ec.europa.eu/eurostat',
+                book: 'Mamá desobediente — Esther Vivas',
+                options: [
+                    { text: 'Vivienda asequible, empleo estable, escuelas infantiles gratuitas y servicios públicos de cuidados.', weights: { zetkin: 3, bellhooks: 2 } },
+                    { text: 'Garantizar que ser madre no suponga renunciar a la carrera profesional ni a la autonomía económica.', weights: { campoamor: 3, virginia: 1 } },
+                    { text: 'Cheques bebé y deducciones fiscales directas para familias numerosas.', weights: { tradicionalismo: 3, neoliberal: 1 } },
+                    { text: 'La baja natalidad se debe a que el feminismo ha alejado a las mujeres de su vocación maternal.', weights: { manosfera: 2, tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Horizonte del Feminismo',
+                text: 'Si tuvieras que resumir el objetivo principal del movimiento feminista hoy, ¿con qué frase te quedarías?',
+                fact: 'El Objetivo de Desarrollo Sostenible 5 de la ONU busca lograr la igualdad entre los géneros y empoderar a todas las mujeres y las niñas para 2030.',
+                sourceName: 'ONU — Objetivo de Desarrollo Sostenible 5',
+                sourceUrl: 'https://www.un.org/sustainabledevelopment/es/gender-equality/',
+                book: 'Todos deberíamos ser feministas — Chimamanda Ngozi Adichie',
+                options: [
+                    { text: 'Garantizar igualdad real ante la ley, paridad institucional y libertad individual para cada mujer.', weights: { campoamor: 3, olympe: 2 } },
+                    { text: 'Transformar las condiciones económicas y de cuidados para que nadie quede atrás por clase, raza o género.', weights: { zetkin: 2, davis: 3 } },
+                    { text: 'Liberar los cuerpos, los afectos y la cultura de cualquier mandato patriarcal.', weights: { beauvoir: 2, frida: 2, bellhooks: 2, virginia: 1 } },
+                    { text: 'La igualdad legal ya existe; hoy hace falta defender el mérito individual sin cuotas ni privilegios.', weights: { neoliberal: 3, manosfera: 1 } }
+                ]
+            },
+            {
+                category: 'Violencia Vicaria y Protección Infantil',
+                text: 'Cuando un progenitor tiene antecedentes o indicios fundados de violencia machista, ¿cómo debe regularse el régimen de visitas con los hijos e hijas?',
+                fact: 'El Comité de la ONU para la Eliminación de la Discriminación contra la Mujer (CEDAW) ha instado a los Estados a suspender visitas cuando exista riesgo de violencia vicaria.',
+                sourceName: 'ONU CEDAW — Recomendación General n.º 35',
+                sourceUrl: 'https://www.ohchr.org/es/treaty-bodies/cedaw',
+                book: 'El maltratador — Lucía Etxebarria / Informes sobre violencia vicaria',
+                options: [
+                    { text: 'Suspender de inmediato las visitas y la custodia compartida impuesta para proteger el interés superior del menor.', weights: { olympe: 3, campoamor: 2, bellhooks: 1 } },
+                    { text: 'Evaluar cada caso con equipos psicosociales especializados en infancia y violencia de género.', weights: { davis: 2, bellhooks: 2 } },
+                    { text: 'Mantener siempre el contacto con ambos progenitores salvo condena penal firme para no perjudicar al padre.', weights: { manosfera: 3 } },
+                    { text: 'Priorizar la unidad familiar tradicional por encima de las denuncias previas.', weights: { tradicionalismo: 3 } }
+                ]
+            },
+            {
+                category: 'Violencia Digital y Deepfakes',
+                text: 'La difusión sin consentimiento de imágenes íntimas o montajes sexuales generados con inteligencia artificial afecta de forma abrumadora a mujeres y niñas. ¿Qué medida urge más?',
+                fact: 'La Directiva Europea (UE) 2024/1385 tipifica por primera vez a nivel comunitario el intercambio no consentido de material íntimo y el ciberacoso de género.',
+                sourceName: 'Unión Europea — Directiva (UE) 2024/1385 contra la violencia sobre las mujeres',
+                sourceUrl: 'https://eur-lex.europa.eu/',
+                book: 'Hombres que odian a las mujeres — Laura Bates',
+                options: [
+                    { text: 'Tipificarlo penalmente con sanciones severas, obligar a las plataformas a retirar el contenido al instante y apoyar a las víctimas.', weights: { olympe: 3, campoamor: 2 } },
+                    { text: 'Impulsar alfabetización digital crítica y empatía en adolescentes para frenar la cosificación en redes.', weights: { bellhooks: 3, virginia: 1 } },
+                    { text: 'Es imposible controlar internet; la mejor prevención es que las jóvenes no compartan fotos privadas.', weights: { tradicionalismo: 2, manosfera: 2 } },
+                    { text: 'Las plataformas tecnológicas deben autorregularse sin intervención gubernamental.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Salud Menstrual y Pobreza Menstrual',
+                text: 'En Europa se estima que 1 de cada 10 jóvenes ha tenido dificultades para costear productos menstruales básicos. ¿Qué políticas deberían aplicarse?',
+                fact: 'El Parlamento Europeo aprobó resoluciones instando a los Estados miembros a reducir el IVA de los productos de higiene menstrual y combatir la pobreza menstrual.',
+                sourceName: 'Parlamento Europeo — Salud y derechos sexuales y reproductivos',
+                sourceUrl: 'https://www.europarl.europa.eu/',
+                book: 'Cuerpos sin vergüenza — Reflexiones sobre salud y autonomía corporal',
+                options: [
+                    { text: 'IVA superreducido o gratuidad en centros educativos, sanitarios y para familias con bajos ingresos.', weights: { frida: 3, zetkin: 3 } },
+                    { text: 'Naturalizar la salud menstrual en escuelas y centros de trabajo eliminando tabúes culturales.', weights: { beauvoir: 2, bellhooks: 2 } },
+                    { text: 'Son productos de consumo personal como cualquier otro; no deben subvencionarse con dinero público.', weights: { neoliberal: 3 } },
+                    { text: 'Crear permisos menstruales específicos perjudica la contratación de las mujeres en las empresas.', weights: { neoliberal: 2, manosfera: 2 } }
+                ]
+            },
+            {
+                category: 'Mujeres Rurales y Soberanía Alimentaria',
+                text: 'Las mujeres producen más de la mitad de los alimentos del mundo, pero poseen menos del 15% de las tierras agrícolas. ¿Cómo apoyar al feminismo rural?',
+                fact: 'La FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura) documenta la brecha persistente en la titularidad de tierras y acceso a crédito agrícola.',
+                sourceName: 'FAO — La situación de las mujeres en los sistemas agroalimentarios',
+                sourceUrl: 'https://www.fao.org/publications/',
+                book: 'Ecofeminismo — Vandana Shiva y Maria Mies',
+                options: [
+                    { text: 'Garantizar la titularidad compartida de explotaciones agrarias, acceso a créditos y servicios públicos en zonas rurales.', weights: { zetkin: 3, campoamor: 2 } },
+                    { text: 'Reconocer los saberes ecológicos de las mujeres campesinas e indígenas en la transición sostenible.', weights: { davis: 3, frida: 1 } },
+                    { text: 'La propiedad de la tierra responde a herencias y compraventas privadas sin sesgo de género.', weights: { neoliberal: 3 } },
+                    { text: 'El trabajo agrícola pesado recae tradicionalmente en los hombres por razones físicas.', weights: { biologicismo: 2, tradicionalismo: 2 } }
+                ]
+            },
+            {
+                category: 'Salud Mental y Sobrecarga',
+                text: 'Las mujeres reciben casi el doble de prescripciones de ansiolíticos y antidepresivos que los hombres. ¿Qué explicación te parece más certera?',
+                fact: 'La OMS y las encuestas europeas de salud señalan que factores sociales como la precariedad, los cuidados y la violencia influyen en la salud mental femenina.',
+                sourceName: 'OMS — Género y salud mental',
+                sourceUrl: 'https://www.who.int/es',
+                book: 'La mística de la feminidad — Betty Friedan',
+                options: [
+                    { text: 'Se medicaliza el malestar social derivado de la precariedad, la doble jornada y la falta de tiempo propio.', weights: { virginia: 3, zetkin: 2, frida: 1 } },
+                    { text: 'Hay que abordar tanto el agotamiento femenino por cuidar como el silencio emocional que impide a los hombres pedir ayuda.', weights: { bellhooks: 3, beauvoir: 1 } },
+                    { text: 'Se debe principalmente a diferencias hormonales y de sensibilidad emocional innata entre sexos.', weights: { biologicismo: 3 } },
+                    { text: 'Cada individuo gestiona su bienestar psicológico según su resiliencia personal.', weights: { neoliberal: 3 } }
+                ]
+            },
+            {
+                category: 'Premios Culturales y Reconocimiento',
+                text: 'Desde 1901, menos del 7% de los Premios Nobel científicos y literarios han recaído en mujeres. ¿Cómo interpretas esta desproporción histórica?',
+                fact: 'Los registros oficiales de la Fundación Nobel muestran que apenas alrededor del 6,5% del total de personas laureadas desde 1901 son mujeres.',
+                sourceName: 'Nobel Prize — Nobel Prize Awarded Women',
+                sourceUrl: 'https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/',
+                book: 'Una habitación propia — Virginia Woolf',
+                options: [
+                    { text: 'Refleja siglos de exclusión educativa, falta de financiación y el "efecto Matilda" que invisibilizó sus descubrimientos.', weights: { virginia: 3, campoamor: 2, olympe: 1 } },
+                    { text: 'Demuestra que el genio individual necesita condiciones materiales de libertad y reconocimiento institucional.', weights: { beauvoir: 2, davis: 2 } },
+                    { text: 'Los premios reconocen exclusivamente la excelencia objetiva sin fijarse en el sexo de quien investiga.', weights: { neoliberal: 3, manosfera: 1 } },
+                    { text: 'Históricamente ha habido más hombres dedicados al máximo nivel competitivo en ciencia y filosofía.', weights: { biologicismo: 3 } }
+                ]
+            },
+            {
+                category: 'Justicia Restaurativa y Transformación Social',
+                text: 'Para erradicar la desigualdad de género a largo plazo, ¿dónde crees que debe ponerse el mayor esfuerzo colectivo?',
+                fact: 'ONU Mujeres subraya que las leyes igualitarias solo transforman la realidad cuando van acompañadas de presupuestos públicos y cambio cultural.',
+                sourceName: 'ONU Mujeres — El progreso de las mujeres en el mundo',
+                sourceUrl: 'https://www.unwomen.org/es',
+                book: 'El feminismo es para todo el mundo — bell hooks',
+                options: [
+                    { text: 'En la combinación de leyes paritarias, presupuestos con perspectiva de género y rendición de cuentas institucional.', weights: { campoamor: 3, olympe: 2 } },
+                    { text: 'En reorganizar la economía alrededor de los cuidados, los derechos laborales y la justicia social.', weights: { zetkin: 3, davis: 2 } },
+                    { text: 'En una revolución cultural, educativa y afectiva que libere a todas las personas de los roles de género.', weights: { bellhooks: 3, beauvoir: 2, frida: 1, virginia: 1 } },
+                    { text: 'En reducir la intervención estatal y dejar que la sociedad evolucione libremente sin agendas ideológicas.', weights: { neoliberal: 2, manosfera: 2 } }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. CONTROL DE ACCESO PRIVADO (?key=emiliaperez26!)
+        // =========================================================================
+        const DEFAULT_ACCESS_KEY = 'emiliaperez26!';
+        let pendingStartAfterUnlock = false;
+
+        function isSessionAuthorized() {
+            const expectedKey = localStorage.getItem('feminism_test_access_key') || DEFAULT_ACCESS_KEY;
+            if (!expectedKey) return true;
+
+            const params = new URLSearchParams(window.location.search);
+            const providedKey = params.get('key');
+            const sessionUnlocked = sessionStorage.getItem('feminism_test_unlocked') === expectedKey;
+
+            if (providedKey === expectedKey || sessionUnlocked) {
+                sessionStorage.setItem('feminism_test_unlocked', expectedKey);
+                return true;
+            }
+            return false;
+        }
+
+        function checkAccessGate() {
+            const href = window.location.href || '';
+            const isPreviewEnv =
+                window.location.protocol === 'about:' ||
+                window.location.protocol === 'blob:' ||
+                href.includes('scf.usercontent.goog') ||
+                window.location.hostname === 'localhost' ||
+                window.location.hostname === '127.0.0.1';
+
+            if (isPreviewEnv || isSessionAuthorized()) {
+                document.getElementById('screen-lock').classList.add('hidden');
+            } else {
+                document.getElementById('screen-lock').classList.remove('hidden');
+            }
+        }
+
+        function attemptUnlock() {
+            const expectedKey = localStorage.getItem('feminism_test_access_key') || DEFAULT_ACCESS_KEY;
+            const inputVal = document.getElementById('input-unlock-key').value.trim();
+            if (inputVal === expectedKey) {
+                sessionStorage.setItem('feminism_test_unlocked', expectedKey);
+                document.getElementById('lock-error-msg').classList.add('hidden');
+                document.getElementById('screen-lock').classList.add('hidden');
+                showToast('Acceso desbloqueado');
+                if (pendingStartAfterUnlock) {
+                    pendingStartAfterUnlock = false;
+                    launchQuizNow();
+                }
+            } else {
+                document.getElementById('lock-error-msg').classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 5. ESTADO Y NAVEGACIÓN DEL CUESTIONARIO (24 O 46 PREGUNTAS)
+        // =========================================================================
+        let quizMode = 'deep';
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let lastResults = null;
+        let radarChartInstance = null;
+
+        function setQuizMode(mode) {
+            quizMode = mode;
+            const btnStd = document.getElementById('mode-btn-standard');
+            const btnDeep = document.getElementById('mode-btn-deep');
+            const startBtn = document.getElementById('btn-start-quiz');
+
+            if (mode === 'standard') {
+                btnStd.className = 'py-2 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-[#36244C] shadow-xs transition-all cursor-pointer';
+                btnDeep.className = 'py-2 px-4 rounded-full text-xs sm:text-sm font-semibold text-stone-600 hover:text-[#36244C] transition-all cursor-pointer';
+                startBtn.querySelector('span').textContent = 'Comenzar Test (24 preguntas)';
+            } else {
+                btnDeep.className = 'py-2 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-[#36244C] shadow-xs transition-all cursor-pointer';
+                btnStd.className = 'py-2 px-4 rounded-full text-xs sm:text-sm font-semibold text-stone-600 hover:text-[#36244C] transition-all cursor-pointer';
+                startBtn.querySelector('span').textContent = `Comenzar Test (${QUESTIONS.length} preguntas)`;
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz() {
+            if (!isSessionAuthorized()) {
+                pendingStartAfterUnlock = true;
+                document.getElementById('input-unlock-key').value = '';
+                document.getElementById('lock-error-msg').classList.add('hidden');
+                document.getElementById('screen-lock').classList.remove('hidden');
+                setTimeout(() => document.getElementById('input-unlock-key').focus(), 50);
+                return;
+            }
+            launchQuizNow();
+        }
+
+        function launchQuizNow() {
+            const limit = quizMode === 'standard' ? Math.min(24, QUESTIONS.length) : QUESTIONS.length;
+            const selectedPool = shuffleArray(QUESTIONS).slice(0, limit);
+
+            activeQuestions = selectedPool.map(q => ({
+                ...q,
+                shuffledOptions: shuffleArray(q.options)
+            }));
+            currentQuestionIndex = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            const total = activeQuestions.length;
+            const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+            document.getElementById('quiz-progress-badge').textContent = `Pregunta ${currentQuestionIndex + 1} de ${total}`;
+            document.getElementById('quiz-category-badge').textContent = q.category;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+            document.getElementById('quiz-question-text').textContent = q.text;
+
+            document.getElementById('quiz-source-fact').textContent = q.fact;
+            document.getElementById('quiz-source-name').textContent = q.sourceName;
+            document.getElementById('quiz-source-link').href = q.sourceUrl;
+            document.getElementById('quiz-source-book').textContent = q.book;
+            document.getElementById('quiz-source-box').classList.add('hidden');
+            document.getElementById('source-arrow').textContent = '▼';
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            const selectedIdx = userAnswers[currentQuestionIndex];
+
+            optionsContainer.innerHTML = q.shuffledOptions.map((opt, idx) => {
+                const isSelected = selectedIdx === idx;
+                const letter = ['A', 'B', 'C', 'D'][idx] || '•';
+                return `
+                    <button onclick="selectOption(${idx})" class="w-full text-left p-4 sm:p-5 rounded-2xl flex items-start gap-3.5 cursor-pointer ${isSelected ? 'option-pill-selected' : 'option-pill'}">
+                        <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold ${isSelected ? 'bg-white/25 text-white' : 'bg-white text-purple-900 border border-pink-200'}">
+                            ${letter}
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold leading-relaxed pt-0.5">${opt.text}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-prev-question').disabled = currentQuestionIndex === 0;
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.disabled = selectedIdx === null;
+            nextBtn.textContent = currentQuestionIndex === total - 1 ? 'Ver Diagnóstico ✦' : 'Avanzar →';
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestionIndex] = idx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === null) return;
+            if (currentQuestionIndex < activeQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function toggleSourceBox() {
+            const box = document.getElementById('quiz-source-box');
+            const arrow = document.getElementById('source-arrow');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▲' : '▼';
+        }
+
+        function resetToIntro() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 6. CÁLCULO DE AFINIDADES, RADAR Y BIBLIOTECA (8 FEMINISTAS + 4 NO FEMINISTAS)
+        // =========================================================================
+        function calculateAndShowResults() {
+            const scores = {};
+            const maxPossible = {};
+            Object.keys(PROFILES).forEach(k => {
+                scores[k] = 0;
+                maxPossible[k] = 0;
+            });
+
+            activeQuestions.forEach((q, qIdx) => {
+                Object.keys(PROFILES).forEach(k => {
+                    let bestInQ = 0;
+                    q.shuffledOptions.forEach(opt => {
+                        if ((opt.weights[k] || 0) > bestInQ) bestInQ = opt.weights[k];
+                    });
+                    maxPossible[k] += bestInQ;
+                });
+
+                const chosenIdx = userAnswers[qIdx];
+                if (chosenIdx !== null) {
+                    const chosenOpt = q.shuffledOptions[chosenIdx];
+                    Object.entries(chosenOpt.weights).forEach(([k, val]) => {
+                        scores[k] = (scores[k] || 0) + val;
+                    });
+                }
+            });
+
+            const ranked = Object.keys(PROFILES).map(k => {
+                const denom = maxPossible[k] > 0 ? maxPossible[k] : 1;
+                const pct = Math.min(99, Math.max(4, Math.round((scores[k] / denom) * 100)));
+                return {
+                    ...PROFILES[k],
+                    rawScore: scores[k],
+                    pct
+                };
+            }).sort((a, b) => b.pct - a.pct || b.rawScore - a.rawScore);
+
+            lastResults = ranked;
+            const winner = ranked[0];
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('result-winner-avatar').innerHTML = renderAvatarMarkup(winner.id);
+            document.getElementById('result-winner-name').textContent = winner.name;
+            document.getElementById('result-winner-stream').textContent = `${winner.stream} · ${winner.pct}% de afinidad`;
+            document.getElementById('result-winner-desc').textContent = winner.description;
+
+            const barsContainer = document.getElementById('result-ranking-bars');
+            barsContainer.innerHTML = ranked.map(item => `
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold mb-1">
+                        <span class="text-[#2E1A47]">
+                            ${item.name}
+                            <span class="text-[10px] px-1.5 py-0.5 rounded-full ml-1 ${item.isFeminist ? 'bg-pink-100 text-pink-800' : 'bg-slate-200 text-slate-700'}">
+                                ${item.isFeminist ? 'Feminismo' : 'Eje no feminista'}
+                            </span>
+                        </span>
+                        <span style="color:${item.color}">${item.pct}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-500" style="width:${item.pct}%; background-color:${item.color}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Renderizar los 4 ejes no feministas en su bloque dedicado
+            const nonFemItems = NON_FEMINIST_IDS.map(id => ranked.find(r => r.id === id)).sort((a, b) => b.pct - a.pct);
+            const avgNonFem = Math.round(nonFemItems.reduce((acc, item) => acc + item.pct, 0) / nonFemItems.length);
+            document.getElementById('non-feminist-total-badge').textContent = `Promedio ejes no feministas: ${avgNonFem}%`;
+
+            const nonFemGrid = document.getElementById('result-nonfeminist-grid');
+            nonFemGrid.innerHTML = nonFemItems.map(item => `
+                <div class="p-4 rounded-2xl bg-white/95 border border-purple-200/80 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="w-10 h-10 shrink-0">${renderAvatarMarkup(item.id, 'w-full h-full object-contain')}</div>
+                            <span class="text-sm font-black px-2.5 py-0.5 rounded-full bg-slate-100" style="color:${item.color}">${item.pct}%</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-bold text-[#36244C] leading-snug">${item.name.replace('Eje ', '')}</h4>
+                        <p class="text-[11px] font-semibold text-stone-500 mt-0.5 mb-2">${item.stream}</p>
+                        <p class="text-[11px] text-stone-600 leading-relaxed">${item.tagline}</p>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+                        <div class="h-full rounded-full" style="width:${item.pct}%; background-color:${item.color}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            const booksGrid = document.getElementById('result-books-grid');
+            booksGrid.innerHTML = winner.books.map(b => `
+                <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200/80 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700">${winner.isFeminist ? 'Lectura Esencial' : 'Lectura de Análisis y Contraste'}</span>
+                        <h4 class="font-bold text-[#36244C] text-base mt-1">${b.title}</h4>
+                        <p class="text-xs font-semibold text-stone-500 mb-2">${b.author}</p>
+                        <p class="text-xs text-stone-700 leading-relaxed">${b.note}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            renderDeepAnalysis(ranked);
+            renderRadarChart(ranked);
+        }
+
+        function renderDeepAnalysis(ranked) {
+            const winner = ranked[0];
+            const runnerUp = ranked[1];
+            const third = ranked[2];
+            const gap = winner.pct - runnerUp.pct;
+            const topNonFem = ranked.filter(r => !r.isFeminist)[0];
+
+            let profileTone = '';
+            if (!winner.isFeminist) {
+                profileTone = `Tus respuestas muestran una <strong>afinidad predominante con marcos críticos o no feministas</strong>, encabezados por <strong>${winner.name}</strong> (${winner.pct}%) y <strong>${runnerUp.name}</strong> (${runnerUp.pct}%). Esto indica que cuestionas el diagnóstico estructural de desigualdad de género o priorizas criterios basados en el mercado, la tradición o la biología frente a las políticas públicas de igualdad.`;
+            } else if (gap <= 4) {
+                profileTone = `Tu perfil presenta una <strong>síntesis muy equilibrada</strong> entre la mirada de <strong>${winner.name}</strong> (${winner.pct}%) y la de <strong>${runnerUp.name}</strong> (${runnerUp.pct}%), complementada con rasgos de <strong>${third.name}</strong> (${third.pct}%). Además, mantienes una distancia clara frente a los ejes no feministas (siendo <em>${topNonFem.name.replace('Eje ', '')}</em> el más cercano con ${topNonFem.pct}%).`;
+            } else if (gap <= 11) {
+                profileTone = `Muestras una <strong>orientación clara hacia ${winner.stream.toLowerCase()}</strong> encabezada por <strong>${winner.name}</strong> (${winner.pct}%), enriquecida con aportaciones de <strong>${runnerUp.name}</strong> (${runnerUp.pct}%). Frente a los 4 ejes no feministas, tu mayor punto de contacto o matiz se sitúa en <strong>${topNonFem.name.replace('Eje ', '')}</strong> (${topNonFem.pct}%).`;
+            } else {
+                profileTone = `Tienes una <strong>convicción muy definida y consistente</strong> alineada con <strong>${winner.name}</strong> (${winner.pct}%), sacando ${gap} puntos de ventaja a tu segunda afinidad (<strong>${runnerUp.name}</strong>, ${runnerUp.pct}%) y marcando un contraste nítido frente a los ejes no feministas (máximo ${topNonFem.pct}% en <em>${topNonFem.name.replace('Eje ', '')}</em>).`;
+            }
+            document.getElementById('result-deep-synthesis').innerHTML = profileTone;
+
+            // Agrupar preguntas en 4 grandes ejes temáticos
+            const AXES = [
+                {
+                    title: 'Economía, Empleo y Cuidados',
+                    desc: 'Brecha salarial, pensiones, trabajo doméstico y corresponsabilidad.',
+                    match: cat => /Economía|Cuidados|Pensiones|Carga Mental|Teletrabajo|Sindicalismo|Cadenas Globales|Crisis Demográfica/.test(cat)
+                },
+                {
+                    title: 'Derechos Civiles, Justicia y Estado',
+                    desc: 'Paridad, leyes contra la violencia, coeducación y políticas públicas.',
+                    match: cat => /Representación|Violencia|Infancia|Educación Sexual|Justicia|Laicismo|Universidad|Política Exterior/.test(cat)
+                },
+                {
+                    title: 'Cuerpo, Cultura y Vida Cotidiana',
+                    desc: 'Autonomía corporal, estética, amor romántico, salud y medios.',
+                    match: cat => /Lenguaje|Cuerpo|Derechos Sexuales|Salud|Humor|Amor|Obstétrica|Deporte|Maternidad|Cine|Edadismo|Pornografía/.test(cat)
+                },
+                {
+                    title: 'Interseccionalidad, Clima y Futuro',
+                    desc: 'Diversidad, antirracismo, anticapacitismo, ecología e inteligencia artificial.',
+                    match: cat => /Interseccionalidad|Ciencia|Urbanismo|Inteligencia Artificial|Ecofeminismo|Sujeto Político|Discapacidad|Geopolítica|Emprendimiento|Memoria|Corporativo|Trabajo Sexual|Subrogada|Horizonte/.test(cat)
+                }
+            ];
+
+            const axesGrid = document.getElementById('result-axes-grid');
+            axesGrid.innerHTML = AXES.map(axis => {
+                const axisScores = {};
+                Object.keys(PROFILES).forEach(k => axisScores[k] = 0);
+                let count = 0;
+
+                activeQuestions.forEach((q, idx) => {
+                    if (axis.match(q.category) && userAnswers[idx] !== null) {
+                        count++;
+                        const opt = q.shuffledOptions[userAnswers[idx]];
+                        Object.entries(opt.weights).forEach(([k, v]) => {
+                            axisScores[k] = (axisScores[k] || 0) + v;
+                        });
+                    }
+                });
+
+                const sortedAxis = Object.keys(PROFILES)
+                    .map(k => ({ profile: PROFILES[k], score: axisScores[k] }))
+                    .sort((a, b) => b.score - a.score);
+
+                const topAxis = sortedAxis[0].profile;
+                const secondAxis = sortedAxis[1].profile;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white/90 border border-pink-200/75 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs sm:text-sm font-bold text-[#36244C]">${axis.title}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-800">${count} debates</span>
+                            </div>
+                            <p class="text-[11px] text-stone-500 mb-3">${axis.desc}</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-pink-100 flex items-center justify-between text-xs">
+                            <span class="font-semibold text-stone-600">Referente en este eje:</span>
+                            <span class="font-extrabold" style="color:${topAxis.color}">${topAxis.name} <span class="text-stone-400 font-normal">+ ${secondAxis.name.split(' ')[0]}</span></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Pilares más sólidos (preguntas donde eligió la opción con peso máximo para su referente ganadora)
+            const strongMatches = [];
+            const independentNuances = [];
+
+            activeQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) return;
+                const chosen = q.shuffledOptions[userAnswers[idx]];
+                const winnerWeight = chosen.weights[winner.id] || 0;
+                if (winnerWeight >= 3 && strongMatches.length < 3) {
+                    strongMatches.push(`<li><strong class="text-[#36244C]">${q.category}:</strong> Coincides plenamente con la visión de ${winner.name} al priorizar <em>«${chosen.text.charAt(0).toLowerCase() + chosen.text.slice(1, 92)}...»</em></li>`);
+                } else if (winnerWeight === 0 && independentNuances.length < 3) {
+                    const altLeaderId = Object.entries(chosen.weights).sort((a, b) => b[1] - a[1])[0]?.[0];
+                    const altName = altLeaderId ? PROFILES[altLeaderId].name : runnerUp.name;
+                    independentNuances.push(`<li><strong class="text-[#36244C]">${q.category}:</strong> Aquí te acercas más a <strong>${altName}</strong>, aportando un matiz propio fuera de tu corriente principal.</li>`);
+                }
+            });
+
+            if (strongMatches.length === 0) {
+                strongMatches.push(`<li><strong class="text-[#36244C]">Consistencia transversal:</strong> Mantienes una postura equilibrada y dialogante en la mayoría de bloques temáticos.</li>`);
+            }
+            if (independentNuances.length === 0) {
+                independentNuances.push(`<li><strong class="text-[#36244C]">Coherencia ideológica:</strong> Prácticamente todas tus respuestas refuerzan el núcleo teórico de ${winner.name} y ${runnerUp.name}.</li>`);
+            }
+
+            document.getElementById('result-pillars-list').innerHTML = strongMatches.join('');
+            document.getElementById('result-nuances-list').innerHTML = independentNuances.join('');
+        }
+
+        function renderRadarChart(ranked) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+            const orderedIds = [
+                'campoamor', 'beauvoir', 'zetkin', 'davis',
+                'manosfera', 'tradicionalismo',
+                'bellhooks', 'frida', 'virginia', 'olympe',
+                'neoliberal', 'biologicismo'
+            ];
+            const orderedData = orderedIds.map(id => {
+                const found = ranked.find(r => r.id === id);
+                return found ? found.pct : 0;
+            });
+            const shortLabels = {
+                campoamor: 'C. Campoamor',
+                beauvoir: 'Simone',
+                zetkin: 'C. Zetkin',
+                davis: 'Angela',
+                manosfera: 'Manosfera',
+                tradicionalismo: 'Tradicional',
+                bellhooks: 'bell hooks',
+                frida: 'Frida',
+                virginia: 'Virginia',
+                olympe: 'Olympe',
+                neoliberal: 'Anti-Cuotas',
+                biologicismo: 'Biologicista'
+            };
+            const labels = orderedIds.map(id => shortLabels[id]);
+            const pointColors = orderedIds.map(id => PROFILES[id].isFeminist ? '#EC4899' : '#334155');
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Afinidad (%)',
+                        data: orderedData,
+                        backgroundColor: 'rgba(139, 61, 255, 0.20)',
+                        borderColor: '#7C3AED',
+                        pointBackgroundColor: pointColors,
+                        pointBorderColor: '#fff',
+                        pointRadius: 4,
+                        borderWidth: 2.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false, stepSize: 25 },
+                            pointLabels: {
+                                font: { family: 'Quicksand', size: 11, weight: '700' },
+                                color: '#2E1A47'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 7. COMPARTIR, DESCARGAR TARJETA Y MODALES
+        // =========================================================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function shareWhatsApp() {
+            if (!lastResults) return;
+            const top3 = lastResults.slice(0, 3).map((r, i) => `${['🥇', '🥈', '🥉'][i]} ${r.name} (${r.pct}%)`).join('\n');
+            const shareUrl = window.location.href.split('?')[0] + '?key=' + (localStorage.getItem('feminism_test_access_key') || DEFAULT_ACCESS_KEY);
+            const message = `✨ *Mi resultado en el Test de Perspectiva de Género:*\n\n🏆 Referente principal: *${lastResults[0].name}* (${lastResults[0].stream})\n\n${top3}\n\nHaz el test aquí 👉 ${shareUrl}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function downloadResultCard() {
+            if (!lastResults) return;
+            const winner = lastResults[0];
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 900, 540);
+            grad.addColorStop(0, '#FDF8F2');
+            grad.addColorStop(1, '#FDE2CE');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 900, 540);
+
+            ctx.fillStyle = '#FFFDF9';
+            ctx.beginPath();
+            ctx.roundRect(40, 40, 820, 460, 28);
+            ctx.fill();
+
+            ctx.fillStyle = '#6D28D9';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('TEST DE PERSPECTIVA DE GÉNERO Y FEMINISMOS', 80, 95);
+
+            ctx.fillStyle = '#2E1A47';
+            ctx.font = '900 42px Outfit, sans-serif';
+            ctx.fillText(winner.name, 80, 150);
+
+            ctx.fillStyle = '#7C3AED';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText(`${winner.stream} · ${winner.pct}% de afinidad`, 80, 188);
+
+            ctx.fillStyle = '#44403C';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('Top 5 afinidades:', 80, 245);
+
+            lastResults.slice(0, 5).forEach((item, idx) => {
+                const y = 285 + idx * 38;
+                ctx.fillStyle = '#2E1A47';
+                ctx.font = '700 17px Inter, sans-serif';
+                ctx.fillText(`${idx + 1}. ${item.name}`, 80, y);
+
+                ctx.fillStyle = '#FEF3C7';
+                ctx.fillRect(310, y - 14, 380, 14);
+
+                ctx.fillStyle = item.color;
+                ctx.fillRect(310, y - 14, Math.round(3.8 * item.pct), 14);
+
+                ctx.fillStyle = '#2E1A47';
+                ctx.font = 'bold 16px Inter, sans-serif';
+                ctx.fillText(`${item.pct}%`, 705, y);
+            });
+
+            const link = document.createElement('a');
+            link.download = `resultado-${winner.id}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('📥 Tarjeta PNG descargada');
+        }
+
+        function openAlbumModal() {
+            const container = document.getElementById('album-cards-container');
+            const order = ['campoamor', 'beauvoir', 'zetkin', 'davis', 'virginia', 'frida', 'olympe', 'bellhooks'];
+            container.innerHTML = order.map((key, index) => {
+                const p = PROFILES[key];
+                const num = String(index + 1).padStart(2, '0');
+                return `
+                <div class="cromo-card rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between gap-4 relative overflow-hidden">
+                    <!-- Marco punteado interior de cromo -->
+                    <div class="pointer-events-none absolute inset-2.5 rounded-[1.35rem] border border-dashed border-pink-300/65"></div>
+
+                    <!-- Adornos de esquina del cromo -->
+                    <span class="pointer-events-none absolute top-4 right-5 text-pink-400/75 text-base select-none">✿</span>
+                    <span class="pointer-events-none absolute bottom-4 right-5 text-purple-400/70 text-sm select-none">♀</span>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 text-[#36244C] border border-pink-200 text-[11px] font-extrabold tracking-wider">
+                                ✦ CROMO #${num}
+                            </span>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 border border-pink-200/80 text-pink-700">
+                                ${p.stream}
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 sticker-cutout flex items-center justify-center p-1">
+                                ${renderAvatarMarkup(p.id)}
+                            </div>
+                            <div class="pt-1">
+                                <h3 class="text-xl sm:text-2xl font-semibold text-[#36244C]">${p.name}</h3>
+                                <p class="text-xs font-bold text-purple-800/85 italic mt-1 leading-snug">«${p.tagline}»</p>
+                                <p class="text-xs text-stone-700 leading-relaxed mt-2.5">${p.description}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 bg-white/90 rounded-2xl p-3.5 border border-pink-200/75 shadow-2xs">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-purple-800 mb-2 flex items-center gap-1.5">
+                            <span class="text-pink-500">✦</span>
+                            <span>Biblioteca del cromo</span>
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-stone-700">
+                            ${p.books.map(b => `<li class="leading-snug"><span class="text-pink-500 font-bold">❀</span> <strong>${b.title}</strong> — <span class="text-stone-500">${b.author}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            document.getElementById('modal-album').classList.remove('hidden');
+        }
+
+        function openImageConfigModal() {
+            const list = document.getElementById('image-inputs-list');
+            list.innerHTML = FEMINIST_IDS.map(id => {
+                const p = PROFILES[id];
+                return `
+                <div>
+                    <label class="block text-xs font-bold text-[#2E1A47] mb-1">${p.name} <span class="text-stone-400 font-normal">(${DEFAULT_LOCAL_IMAGE_FILES[p.id]})</span></label>
+                    <input type="text" data-profile-id="${p.id}" value="${CUSTOM_IMAGE_URLS[p.id] || ''}" placeholder="https://... (opcional)" class="custom-img-input w-full px-3 py-2 rounded-xl border border-amber-200 text-xs">
+                </div>
+            `;
+            }).join('');
+            document.getElementById('modal-images').classList.remove('hidden');
+        }
+
+        function saveAndCopyImageLink() {
+            const inputs = document.querySelectorAll('.custom-img-input');
+            const obj = {};
+            inputs.forEach(inp => {
+                if (inp.value.trim()) obj[inp.dataset.profileId] = inp.value.trim();
+            });
+            CUSTOM_IMAGE_URLS = obj;
+            localStorage.setItem('feminism_test_custom_imgs', JSON.stringify(obj));
+            renderIntroAvatars();
+
+            const encoded = btoa(encodeURIComponent(JSON.stringify(obj)));
+            const baseUrl = window.location.href.split('?')[0];
+            const key = localStorage.getItem('feminism_test_access_key') || DEFAULT_ACCESS_KEY;
+            const fullUrl = `${baseUrl}?key=${encodeURIComponent(key)}&imgs=${encoded}`;
+            copyTextFallback(fullUrl);
+            closeModal('modal-images');
+            showToast('🔗 Enlace con imágenes copiado al portapapeles');
+        }
+
+        function resetCustomImages() {
+            CUSTOM_IMAGE_URLS = {};
+            localStorage.removeItem('feminism_test_custom_imgs');
+            renderIntroAvatars();
+            closeModal('modal-images');
+            showToast('✅ Nombres de archivo locales restaurados');
+        }
+
+        function openPrivacyModal() {
+            const saved = localStorage.getItem('feminism_test_access_key') || DEFAULT_ACCESS_KEY;
+            document.getElementById('input-custom-access-key').value = saved;
+            document.getElementById('modal-privacy').classList.remove('hidden');
+        }
+
+        function saveAndCopyPrivateLink() {
+            const val = document.getElementById('input-custom-access-key').value.trim() || DEFAULT_ACCESS_KEY;
+            localStorage.setItem('feminism_test_access_key', val);
+            const baseUrl = window.location.href.split('?')[0];
+            const link = `${baseUrl}?key=${encodeURIComponent(val)}`;
+            copyTextFallback(link);
+            closeModal('modal-privacy');
+            showToast(`📋 Enlace copiado: ?key=${val}`);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function renderIntroAvatars() {
+            const grid = document.getElementById('intro-avatars-grid');
+            // 5 referentes alineadas al mismo nivel, sin círculos, con Simone en el centro y las dos Claras
+            const lineup = [
+                { id: 'campoamor', label: 'C. Campoamor' },
+                { id: 'frida',     label: 'Frida' },
+                { id: 'beauvoir',  label: 'Simone' },
+                { id: 'zetkin',    label: 'C. Zetkin' },
+                { id: 'davis',     label: 'Angela' }
+            ];
+
+            grid.innerHTML = lineup.map(item => {
+                const profile = PROFILES[item.id];
+                return `
+                    <div onclick="openAlbumModal()" title="${profile.name} — ${profile.stream}" class="cursor-pointer flex flex-col items-center group">
+                        <div class="w-20 h-20 sm:w-28 sm:h-28 sticker-cutout flex items-center justify-center">
+                            ${renderAvatarMarkup(item.id)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCustomImageConfig();
+            checkAccessGate();
+            renderIntroAvatars();
+            setQuizMode('deep');
+        });
+    </script>
+</body>
+</html>
