@@ -284,24 +284,13 @@
             </div>
 
             <!-- Botones Principales Rediseñados (Píldoras suaves morado y rosa) -->
-            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-2">
                 <button id="btn-start-quiz" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-full btn-primary-modern font-bold text-sm sm:text-base tracking-wide inline-flex items-center justify-center cursor-pointer">
                     <span>Comenzar Test (48 preguntas)</span>
                 </button>
                 <button onclick="openAlbumModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full btn-secondary-modern font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer">
                     <span class="text-pink-500">✿</span>
                     <span>Álbum de Cromos (8 Referentes)</span>
-                </button>
-            </div>
-
-            <!-- Enlaces discretos inferiores -->
-            <div class="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-5 border-t border-pink-200/55 text-xs font-semibold text-stone-500">
-                <button onclick="openImageConfigModal()" class="hover:text-pink-600 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <span>Configurar imágenes PNG/JPG</span>
-                </button>
-                <span class="text-pink-300">•</span>
-                <button onclick="openPrivacyModal()" class="hover:text-pink-600 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <span>Enlace privado (?key=...)</span>
                 </button>
             </div>
         </section>
@@ -615,14 +604,18 @@
         // 1. GESTIÓN DE IMÁGENES (SOPORTE AUTOMÁTICO PARA TUS 8 PNG EN GITHUB PAGES)
         // =========================================================================
         const DEFAULT_LOCAL_IMAGE_FILES = {
-            campoamor: 'Clara Campoamor y su voto-3.png',
-            beauvoir:  'Simone de Beauvoir con El segundo sexo-8.png',
-            zetkin:    'Clara Zetkin con carteles del 8M-6.png',
-            davis:     'Afro estrellado y gafas doradas.png',
-            virginia:  'Virginia Woolf con taza y llave-2.png',
-            frida:     'Frida Kahlo entre flores y colores-1.png',
-            olympe:    'Olympe de Gouges y su declaración-5.png',
-            bellhooks: 'Bell hooks con libro y turbante colorido-4.png'
+            campoamor:       'Clara Campoamor y su voto-3.png',
+            beauvoir:        'Simone de Beauvoir con El segundo sexo-8.png',
+            zetkin:          'Clara Zetkin con carteles del 8M-6.png',
+            davis:           'Afro estrellado y gafas doradas.png',
+            virginia:        'Virginia Woolf con taza y llave-2.png',
+            frida:           'Frida Kahlo entre flores y colores-1.png',
+            olympe:          'Olympe de Gouges y su declaración-5.png',
+            bellhooks:       'Bell hooks con libro y turbante colorido-4.png',
+            manosfera:       'Chibi con gafas y cápsula roja-1.png',
+            tradicionalismo: 'Mujer con casita de madera y corazón-4.png',
+            neoliberal:      'Joven ejecutivo con gráfico ascendente-3.png',
+            biologicismo:    'Científica chibi con hélice de ADN-2.png'
         };
 
         let CUSTOM_IMAGE_URLS = {};
@@ -829,10 +822,10 @@
                 frida: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="27" fill="#F6C9A8"/><path d="M33 62 Q33 30 60 30 Q87 30 87 62" fill="#1F2937"/><circle cx="44" cy="30" r="8" fill="#EC4899"/><circle cx="60" cy="26" r="9" fill="#F43F5E"/><circle cx="76" cy="30" r="8" fill="#A855F7"/><path d="M43 56 Q60 60 77 56" stroke="#1F2937" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="50" cy="64" r="3" fill="#1F2937"/><circle cx="70" cy="64" r="3" fill="#1F2937"/><path d="M54 76 Q60 80 66 76" stroke="#BE123C" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#0D9488"/></svg>`,
                 olympe: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="34" cy="58" r="14" fill="#F3F4F6"/><circle cx="86" cy="58" r="14" fill="#F3F4F6"/><circle cx="60" cy="34" r="18" fill="#F3F4F6"/><circle cx="60" cy="65" r="26" fill="#FDE2CE"/><circle cx="50" cy="64" r="3" fill="#2E1A47"/><circle cx="70" cy="64" r="3" fill="#2E1A47"/><path d="M54 76 Q60 81 66 76" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#E11D48"/></svg>`,
                 bellhooks: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="64" r="26" fill="#7C4A27"/><path d="M32 54 Q34 22 60 22 Q86 22 88 54 Q60 44 32 54Z" fill="#EC4899"/><path d="M36 42 Q60 30 84 42" stroke="#FBBF24" stroke-width="5" fill="none"/><circle cx="50" cy="64" r="3" fill="#1F2937"/><circle cx="70" cy="64" r="3" fill="#1F2937"/><path d="M53 76 Q60 82 67 76" stroke="#FDE68A" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#EA580C"/></svg>`,
-                manosfera: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M44 68 L60 42 L76 68 Z" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="60" r="4" fill="#334155"/></svg>`,
-                tradicionalismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M38 62 L60 42 L82 62 V82 H38 Z" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round"/></svg>`,
-                neoliberal: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><polyline points="38,74 54,60 66,66 82,44" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-                biologicismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="36" fill="#E2E8F0"/><path d="M46 38 C74 48, 46 72, 74 82 M74 38 C46 48, 74 72, 46 82" fill="none" stroke="#52525B" stroke-width="3.5" stroke-linecap="round"/></svg>`
+                manosfera: `<svg viewBox="0 0 120 120" class="w-full h-full"><path d="M34 54 Q36 24 60 24 Q84 24 86 54 Q72 40 60 42 Q48 40 34 54Z" fill="#1E293B"/><circle cx="60" cy="64" r="26" fill="#FDE2CE"/><path d="M36 56 L56 58 L54 67 L38 66 Z" fill="#0F172A"/><path d="M64 58 L84 56 L82 66 L66 67 Z" fill="#0F172A"/><line x1="56" y1="60" x2="64" y2="60" stroke="#0F172A" stroke-width="2.5"/><path d="M53 77 Q60 73 67 77" stroke="#64748B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#334155"/><rect x="74" y="76" width="22" height="14" rx="7" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/><circle cx="85" cy="83" r="2.5" fill="#FCA5A5"/></svg>`,
+                tradicionalismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="28" r="13" fill="#78350F"/><circle cx="60" cy="64" r="26" fill="#FDE2CE"/><path d="M34 58 Q36 32 60 32 Q84 32 86 58 Q72 42 60 42 Q48 42 34 58Z" fill="#78350F"/><circle cx="50" cy="63" r="3" fill="#2E1A47"/><circle cx="70" cy="63" r="3" fill="#2E1A47"/><path d="M54 75 Q60 80 66 75" stroke="#B45309" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#475569"/><path d="M48 93 L60 103 L72 93" fill="#F8FAFC"/><path d="M76 88 L86 79 L96 88 V99 H76 Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/></svg>`,
+                neoliberal: `<svg viewBox="0 0 120 120" class="w-full h-full"><path d="M34 56 Q34 24 62 24 Q86 24 86 56 Q72 40 58 42 Q44 40 34 56Z" fill="#92400E"/><circle cx="60" cy="64" r="26" fill="#FDE2CE"/><circle cx="50" cy="63" r="3" fill="#1E293B"/><circle cx="70" cy="63" r="3" fill="#1E293B"/><path d="M53 75 Q60 81 67 75" stroke="#475569" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#1E3A8A"/><polygon points="60,94 56,112 64,112" fill="#E11D48"/><rect x="74" y="78" width="22" height="17" rx="3" fill="#F8FAFC" stroke="#475569" stroke-width="2"/><polyline points="78,91 83,86 87,88 93,81" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg>`,
+                biologicismo: `<svg viewBox="0 0 120 120" class="w-full h-full"><path d="M33 58 Q34 26 60 26 Q86 26 87 58 Q70 44 60 44 Q50 44 33 58Z" fill="#6B7280"/><circle cx="60" cy="64" r="26" fill="#FDE2CE"/><rect x="42" y="57" width="14" height="11" rx="3" fill="none" stroke="#334155" stroke-width="2"/><rect x="64" y="57" width="14" height="11" rx="3" fill="none" stroke="#334155" stroke-width="2"/><line x1="56" y1="62" x2="64" y2="62" stroke="#334155" stroke-width="2"/><circle cx="49" cy="63" r="2.2" fill="#1E293B"/><circle cx="71" cy="63" r="2.2" fill="#1E293B"/><path d="M54 76 Q60 79 66 76" stroke="#475569" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M34 98 Q60 88 86 98 L90 114 L30 114 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><path d="M81 74 C91 79, 81 89, 91 94 M91 74 C81 79, 91 89, 81 94" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/></svg>`
             };
             return svgs[id] || svgs.campoamor;
         }
@@ -1804,7 +1797,7 @@
                 <div class="p-4 rounded-2xl bg-white/95 border border-purple-200/80 shadow-2xs flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <div class="w-10 h-10 shrink-0">${renderAvatarMarkup(item.id, 'w-full h-full object-contain')}</div>
+                            <div class="w-12 h-12 shrink-0">${renderAvatarMarkup(item.id, 'w-full h-full object-contain blend-multiply-img')}</div>
                             <span class="text-sm font-black px-2.5 py-0.5 rounded-full bg-slate-100" style="color:${item.color}">${item.pct}%</span>
                         </div>
                         <h4 class="text-xs sm:text-sm font-bold text-[#36244C] leading-snug">${item.name.replace('Eje ', '')}</h4>
