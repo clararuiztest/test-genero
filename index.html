@@ -216,7 +216,7 @@
         <!-- =============================================================== -->
         <!-- PANTALLA 1: PORTADA SUAVE CON REFERENTES EN LÍNEA               -->
         <!-- =============================================================== -->
-        <section id="screen-intro" class="storybook-card rounded-[2.5rem] p-7 sm:p-12 text-center relative overflow-hidden animate-fade-in">
+        <section id="screen-intro" class="storybook-card rounded-[2.5rem] p-6 sm:p-12 text-center relative overflow-hidden animate-fade-in">
             <!-- Marco interior decorativo muy sutil -->
             <div class="pointer-events-none absolute inset-3.5 rounded-[2rem] border border-pink-200/55"></div>
 
@@ -248,7 +248,7 @@
                 <span class="text-purple-500">✦</span>
             </div>
 
-            <!-- Fila Horizontal de 5 Referentes al Mismo Nivel con Simone en el Centro -->
+            <!-- Fila Horizontal de Referentes: en móvil 3 grandes (C. Campoamor, Simone, C. Zetkin) y en escritorio las 5 -->
             <div class="relative z-10 max-w-2xl mx-auto mb-7">
                 <!-- Destellos alrededor de la fila de referentes -->
                 <span class="float-ornament pointer-events-none hidden sm:inline-block absolute -top-3 left-2 text-pink-400/75 text-base select-none">✦</span>
@@ -256,8 +256,8 @@
                 <span class="float-ornament pointer-events-none hidden sm:inline-block absolute -top-4 right-1/3 text-pink-400/70 text-sm select-none">♀</span>
                 <span class="float-ornament-alt pointer-events-none hidden sm:inline-block absolute -top-3 right-2 text-purple-400/75 text-base select-none">★</span>
 
-                <div id="intro-avatars-grid" class="flex items-center justify-center gap-2 sm:gap-4 px-1">
-                    <!-- Se rellena dinámicamente al mismo nivel con Simone en el centro -->
+                <div id="intro-avatars-grid" class="flex items-center justify-center gap-1.5 sm:gap-4 px-1">
+                    <!-- Se rellena dinámicamente -->
                 </div>
             </div>
 
@@ -852,7 +852,7 @@
         }
 
         // =========================================================================
-        // 3. BANCO DE 46 PREGUNTAS DOCUMENTADAS CON DATOS OFICIALES Y BIBLIOGRAFÍA
+        // 3. BANCO DE 48 PREGUNTAS DOCUMENTADAS CON DATOS OFICIALES Y BIBLIOGRAFÍA
         // =========================================================================
         const QUESTIONS = [
             {
@@ -1129,7 +1129,7 @@
                 sourceUrl: 'https://www.unesco.org/es/sport-and-anti-doping',
                 book: 'Mujeres invisibles — Caroline Criado Perez',
                 options: [
-                    { text: 'Equiparar premios en competiciones públicas, exigir retransmisiones en medios públicos y profesionalizar ligas.', weights: { campoamor: 3, olymp: 2, olympe: 2 } },
+                    { text: 'Equiparar premios en competiciones públicas, exigir retransmisiones en medios públicos y profesionalizar ligas.', weights: { campoamor: 3, olympe: 2 } },
                     { text: 'Garantizar convenios colectivos dignos, salarios mínimos y protección de la maternidad para las deportistas.', weights: { zetkin: 3, frida: 1 } },
                     { text: 'Los salarios deportivos los dicta estrictamente la audiencia y el mercado; no se debe intervenir.', weights: { neoliberal: 3, manosfera: 1 } },
                     { text: 'El deporte masculino genera más interés porque es naturalmente más rápido y espectacular.', weights: { biologicismo: 3 } }
@@ -1584,7 +1584,7 @@
         }
 
         // =========================================================================
-        // 5. ESTADO Y NAVEGACIÓN DEL CUESTIONARIO (24 O 46 PREGUNTAS)
+        // 5. ESTADO Y NAVEGACIÓN DEL CUESTIONARIO (24 O 48 PREGUNTAS)
         // =========================================================================
         let quizMode = 'deep';
         let activeQuestions = [];
@@ -1872,7 +1872,7 @@
                 {
                     title: 'Interseccionalidad, Clima y Futuro',
                     desc: 'Diversidad, antirracismo, anticapacitismo, ecología e inteligencia artificial.',
-                    match: cat => /Interseccionalidad|Ciencia|Urbanismo|Inteligencia Artificial|Ecofeminismo|Sujeto Político|Discapacidad|Geopolítica|Emprendimiento|Memoria|Corporativo|Trabajo Sexual|Subrogada|Horizonte/.test(cat)
+                    match: cat => /Interseccionalidad|Ciencia|Urbanismo|Inteligencia Artificial|Ecofeminismo|Sujeto Político|Discapacidad|Geopolítica|Emprendimiento|Memoria|Corporativo|Trabajo Sexual|Subrogada|Horizonte|Rurales|Premios|Restaurativa/.test(cat)
                 }
             ];
 
@@ -2213,20 +2213,21 @@
 
         function renderIntroAvatars() {
             const grid = document.getElementById('intro-avatars-grid');
-            // 5 referentes alineadas al mismo nivel, sin círculos, con Simone en el centro y las dos Claras
+            // En móvil se muestran 3 grandes (Clara Campoamor, Simone y Clara Zetkin); en escritorio se ven las 5
             const lineup = [
-                { id: 'campoamor', label: 'C. Campoamor' },
-                { id: 'frida',     label: 'Frida' },
-                { id: 'beauvoir',  label: 'Simone' },
-                { id: 'zetkin',    label: 'C. Zetkin' },
-                { id: 'davis',     label: 'Angela' }
+                { id: 'campoamor', label: 'C. Campoamor', mobileShow: true },
+                { id: 'frida',     label: 'Frida',        mobileShow: false },
+                { id: 'beauvoir',  label: 'Simone',       mobileShow: true },
+                { id: 'zetkin',    label: 'C. Zetkin',    mobileShow: true },
+                { id: 'davis',     label: 'Angela',       mobileShow: false }
             ];
 
             grid.innerHTML = lineup.map(item => {
                 const profile = PROFILES[item.id];
+                const visibilityClass = item.mobileShow ? 'flex' : 'hidden sm:flex';
                 return `
-                    <div onclick="openAlbumModal()" title="${profile.name} — ${profile.stream}" class="cursor-pointer flex flex-col items-center group">
-                        <div class="w-20 h-20 sm:w-28 sm:h-28 sticker-cutout flex items-center justify-center">
+                    <div onclick="openAlbumModal()" title="${profile.name} — ${profile.stream}" class="cursor-pointer ${visibilityClass} flex-col items-center group">
+                        <div class="w-28 h-28 sm:w-28 sm:h-28 sticker-cutout flex items-center justify-center">
                             ${renderAvatarMarkup(item.id)}
                         </div>
                     </div>
